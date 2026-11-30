@@ -6,6 +6,12 @@
     const navLinks = document.getElementById('navLinks');
     if (nav && menuButton && navLinks) {
         const mobile = window.matchMedia('(max-width: 860px)');
+        if (document.getElementById('try-readykin') && !navLinks.querySelector('a[href="#try-readykin"]')) {
+            const shortcut = document.createElement('a');
+            shortcut.href = '#try-readykin';
+            shortcut.textContent = 'Try a sample';
+            navLinks.prepend(shortcut);
+        }
         let open = false;
         const renderMenu = () => {
             navLinks.hidden = mobile.matches && !open;
@@ -20,7 +26,19 @@
         };
         menuButton.addEventListener('click', () => { open = !open; renderMenu(); });
         navLinks.addEventListener('click', (event) => {
-            if (event.target instanceof Element && event.target.closest('a')) closeMenu();
+            if (!mobile.matches || !open || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
+            if (!(anchor instanceof HTMLAnchorElement)) return;
+            let target = null;
+            try {
+                const url = new URL(anchor.href), current = new URL(window.location.href);
+                if (url.origin === current.origin && url.pathname === current.pathname && url.search === current.search && url.hash) target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+            } catch {}
+            closeMenu(!target && navLinks.contains(document.activeElement));
+            if (target) {
+                if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex','-1');
+                target.focus({preventScroll:true});
+            }
         });
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape' && open) closeMenu(true);
@@ -29,13 +47,22 @@
             if (open && event.target instanceof Node && !nav.contains(event.target)) closeMenu();
         });
         const onViewportChange = () => {
-            const focusWasInMenu = navLinks.contains(document.activeElement);
+            const focusWasInMenu = navLinks.contains(document.activeElement), onToggle = document.activeElement === menuButton;
             closeMenu(mobile.matches && focusWasInMenu);
+            if (!mobile.matches && onToggle) navLinks.querySelector('a[href]')?.focus({preventScroll:true});
         };
         if (mobile.addEventListener) mobile.addEventListener('change', onViewportChange);
         else mobile.addListener(onViewportChange);
         renderMenu();
         document.body.classList.add('js-enhanced');
+        const measureNav = () => {
+            const top = Math.max(0, Number.parseFloat(window.getComputedStyle(nav).top)||0);
+            document.documentElement.style.setProperty('--website-nav-offset', Math.ceil(nav.getBoundingClientRect().height+top+12)+'px');
+            document.documentElement.classList.add('website-nav-measured');
+        };
+        if (typeof ResizeObserver !== 'undefined') new ResizeObserver(measureNav).observe(nav);
+        window.addEventListener('resize',measureNav,{passive:true});
+        measureNav();
         const updateNav = () => nav.classList.toggle('scrolled', window.scrollY > 18);
         updateNav();
         window.addEventListener('scroll', updateNav, { passive: true });

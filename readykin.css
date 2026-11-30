@@ -607,3 +607,10 @@ button { font: inherit; }
 .ready-demo .ready-demo-result .ready-next-guide{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem .85rem;margin:.5rem .35rem 0 0;background:#fffefd;color:#3a2144;border:1px solid #76518e;border-radius:9px;font-size:.88rem;font-weight:800;text-decoration:underline;text-underline-offset:3px;box-sizing:border-box;text-align:center;overflow-wrap:anywhere}
 .ready-demo .ready-demo-result .ready-next-guide:focus-visible{outline:3px solid #76518e;outline-offset:3px}
 @media(max-width:480px){.ready-demo .ready-demo-result .ready-next-guide{width:100%;margin-right:0}}
+
+
+/* Measure the real fixed header; avoid stacking two anchor offsets. */
+html.website-nav-measured{scroll-padding-top:var(--website-nav-offset)}
+html.website-nav-measured #try-readykin,html.website-nav-measured #features,html.website-nav-measured #stories{scroll-margin-top:0}
+@media(min-width:861px) and (max-width:1180px){.site-nav .nav-inner{gap:clamp(.65rem,1.3vw,1.4rem)}.site-nav .nav-links{gap:clamp(.5rem,1.2vw,1.4rem)}.site-nav .nav-links a{font-size:.82rem}}
+@media(max-width:860px){.js-enhanced .site-nav .nav-links{max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain}.site-nav .nav-links a{overflow-wrap:anywhere;white-space:normal}}
