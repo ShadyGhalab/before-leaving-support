@@ -89,9 +89,27 @@
     const resetAll = document.createElement('button');
     resetAll.type='button';resetAll.className='ready-demo-reset';resetAll.textContent='Reset all sample plans';
     root.querySelector('.ready-demo-tools').append(resetAll);
+    const planBoard=document.createElement('section'), boardHeading=document.createElement('h3'), boardNote=document.createElement('p'), planGrid=document.createElement('div');
+    planBoard.className='ready-plan-board';boardHeading.textContent='Your preparation dashboard';boardNote.textContent='Choose a sample plan to continue where you left off. This dashboard stays in the open page only.';
+    planGrid.className='ready-plan-grid';planBoard.append(boardHeading,boardNote,planGrid);planSummary.after(planBoard);
+    const planLabels={weekend:['Weekend trip','01'],work:['Workday','02'],pet:['Pet care','03'],camping:['Camping trip','04'],gym:['Gym visit','05'],home:['Household errands','06']};
+    const planCards=Object.create(null);
+    for(const key of Object.keys(examples)){
+        const button=document.createElement('button'), title=document.createElement('strong'), number=document.createElement('span'), detail=document.createElement('span'), meter=document.createElement('progress');
+        button.type='button';button.className='ready-plan-card';number.className='ready-plan-number';number.textContent=planLabels[key][1];number.setAttribute('aria-hidden','true');title.textContent=planLabels[key][0];detail.className='ready-plan-detail';
+        meter.max=examples[key].length;meter.value=0;meter.setAttribute('aria-hidden','true');
+        button.append(number,title,detail,meter);planGrid.append(button);planCards[key]={button,detail,meter};
+        button.addEventListener('click',()=>{if(scenario.value!==key){scenario.value=key;reset();}});
+    }
     function showSessionProgress(){
-        const done = Object.keys(examples).filter(key=>sessionPlans[key]?.length===examples[key].length&&sessionPlans[key].every(Boolean)).length;
-        planSummary.textContent=done+' of '+Object.keys(examples).length+' sample plans ready in this page. Switch scenarios to continue your other plans; closing or reloading the page clears them.';
+        let done=0;
+        for(const key of Object.keys(examples)){
+            const total=examples[key].length, checked=(sessionPlans[key]||[]).filter(Boolean).length, complete=checked===total;
+            if(complete)done++;
+            const card=planCards[key];card.detail.textContent=complete?'All ready · '+checked+'/'+total:checked+'/'+total+' ready';card.meter.value=checked;
+            card.button.setAttribute('aria-pressed',String(scenario.value===key));card.button.dataset.complete=String(complete);
+        }
+        planSummary.textContent=done+' of '+Object.keys(examples).length+' sample plans ready in this page. Closing or reloading the page clears them.';
     }
     const update = () => {
         const boxes = [...list.querySelectorAll('input[type="checkbox"]')], checked = boxes.filter(b => b.checked).length;

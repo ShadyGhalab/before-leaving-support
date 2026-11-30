@@ -577,3 +577,20 @@ button { font: inherit; }
 .stories-section .story-image-wrap{height:auto;overflow:visible;margin:0 .7rem .7rem;padding:clamp(.65rem,2vw,1rem);background:#2d1736;border-radius:18px;align-items:center}
 .stories-section .story-image-wrap a{width:min(100%,340px);box-shadow:none}.stories-section .story-image-wrap img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;box-shadow:none;border-radius:16px}
 @media(max-width:760px){.stories-section .story-track{grid-auto-columns:minmax(0,76%)}}@media(max-width:480px){.stories-section .story-track{grid-auto-columns:minmax(0,91%)}.stories-section .story-image-wrap{margin:.25rem .55rem .55rem;padding:.65rem}.stories-section .story-image-wrap a{width:min(100%,290px)}}
+
+
+/* A compact preparation dashboard for the independent sample plans. */
+.ready-demo .ready-plan-board{margin:1rem 0;padding:clamp(.85rem,2vw,1.3rem);border:1px solid #d5c2dd;border-radius:20px;background:#f7f0ff;color:#2d1736}
+.ready-demo .ready-plan-board h3{margin:0 0 .45rem;font-size:clamp(1.15rem,3vw,1.5rem);line-height:1.2;color:#2d1736}
+.ready-demo .ready-plan-board p{font-size:.86rem;color:#55415f;line-height:1.5;margin:0 0 .85rem}
+.ready-demo .ready-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.ready-demo .ready-plan-card{display:grid;justify-items:start;gap:.45rem;min-width:0;min-height:110px;padding:.7rem;border:1px solid #bba8c7;border-radius:13px;background:#fffefd;color:#2d1736;text-align:left;font:inherit;cursor:pointer;box-sizing:border-box}
+.ready-demo .ready-plan-card strong{font-size:.92rem;line-height:1.3;overflow-wrap:anywhere}
+.ready-demo .ready-plan-number{font-size:.7rem;font-weight:850;letter-spacing:.08em;color:#67477d}
+.ready-demo .ready-plan-detail{font-size:.76rem;font-weight:700;color:#55415f}
+.ready-demo .ready-plan-card progress{width:100%;height:.45rem;accent-color:#68821c;pointer-events:none}
+.ready-demo .ready-plan-card[aria-pressed=true]{border:2px solid #76518e;background:#eee3f8;padding:calc(.7rem - 1px)}
+.ready-demo .ready-plan-card[data-complete=true]{background:#eff9cb;border-color:#96ad34}
+.ready-demo .ready-plan-card[data-complete=true] .ready-plan-detail{color:#405414}
+.ready-demo .ready-plan-card:focus-visible{outline:3px solid #76518e;outline-offset:3px}
+@media(max-width:360px){.ready-demo .ready-plan-grid{grid-template-columns:minmax(0,1fr)}.ready-demo .ready-plan-card{min-height:85px}}
