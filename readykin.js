@@ -143,7 +143,7 @@
    if(busy)return;busy=true;fallback.hidden=true;feedback.textContent='';
    try{
      let text=(()=>'Try this ReadyKin sample checklist (example only):\n'+checklistText()+'\nMake your own plan with ReadyKin.')();
-     const url=new URL(window.location.href);url.search='';url.hash="#try-readykin";text+='\n'+url.href;
+     const url=new URL(window.location.href);url.search='';if(Object.hasOwn(examples,scenario.value))url.searchParams.set('demo-scenario',scenario.value);url.hash="#try-readykin";text+='\n'+url.href;
      if(typeof navigator.share==='function'){try{await navigator.share({text});feedback.textContent='Share completed.';return;}catch(error){if(error?.name==='AbortError'){feedback.textContent='Share canceled.';return;}}}
      try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(text);feedback.textContent='Copied. You can paste it into a message.';}
      catch{fallback.value=text;fallback.hidden=false;fallback.focus();fallback.select();feedback.textContent='Copy the selected text manually.';}
@@ -153,6 +153,7 @@
 }
     scenario.addEventListener('change', reset); list.addEventListener('change', update);
     root.querySelector('.ready-demo-reset').addEventListener('click', reset);
+    try{const requested=new URL(window.location.href).searchParams.get('demo-scenario');if(requested!==null&&Object.hasOwn(examples,requested))scenario.value=requested;}catch{}
     reset();
 })();
 
