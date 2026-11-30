@@ -102,9 +102,12 @@
         }));
         update();
     };
-    root.querySelector('.ready-demo-copy-button').addEventListener('click', async () => {
+    const checklistText = () => {
         const heading = scenario.options[scenario.selectedIndex]?.textContent || 'My sample checklist';
-        const text = heading + '\n' + [...list.querySelectorAll('input[type="checkbox"]')].map(box => (box.checked ? '[x] ' : '[ ] ') + box.nextElementSibling.textContent).join('\n');
+        return heading + '\n' + [...list.querySelectorAll('input[type="checkbox"]')].map(box => (box.checked ? '[x] ' : '[ ] ') + box.nextElementSibling.textContent).join('\n');
+    };
+    root.querySelector('.ready-demo-copy-button').addEventListener('click', async () => {
+        const text = checklistText();
         try {
             if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
             await navigator.clipboard.writeText(text);
@@ -113,6 +116,18 @@
             fallback.hidden = false; const field = fallback.querySelector('textarea'); field.value = text; field.focus(); field.select();
             copyStatus.textContent = 'Copy the selected checklist text manually.';
         }
+    });
+    const download = document.createElement('button'); download.type = 'button'; download.className = 'ready-demo-copy-button'; download.textContent = 'Download checklist (.txt)';
+    root.querySelector('.ready-demo-reset').before(download);
+    download.addEventListener('click', () => {
+        let url;
+        try {
+            url = URL.createObjectURL(new Blob([checklistText()+'\n'], {type:'text/plain;charset=utf-8'}));
+            const anchor = document.createElement('a'); anchor.href = url; anchor.download = 'readykin-sample-checklist.txt'; document.body.appendChild(anchor); anchor.click(); anchor.remove();
+            fallback.hidden = true; copyStatus.textContent = 'Checklist download requested. Check your browser downloads.';
+        } catch {
+            fallback.hidden = false; const field = fallback.querySelector('textarea'); field.value = checklistText(); field.focus(); field.select(); copyStatus.textContent = 'Download unavailable. Copy the selected text manually.';
+        } finally { if(url) setTimeout(() => URL.revokeObjectURL(url), 1000); }
     });
     scenario.addEventListener('change', reset); list.addEventListener('change', update);
     root.querySelector('.ready-demo-reset').addEventListener('click', reset);
