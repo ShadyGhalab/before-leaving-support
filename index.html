@@ -153,11 +153,11 @@
 <div class="ready-demo-stage">
 <div class="ready-demo-head"><span class="ready-demo-tag">YOUR SAMPLE PLAN</span><strong data-ready-count>0 of 5 ready</strong></div>
 <label for="ready-demo-scenario">What are you getting ready for?</label>
-<select id="ready-demo-scenario"><option value="weekend">Weekend trip</option><option value="work">Workday</option><option value="pet">Pet care</option></select>
+<select id="ready-demo-scenario"><option value="weekend">Weekend trip</option><option value="work">Workday</option><option value="pet">Pet care</option><option value="camping">Camping trip</option><option value="gym">Gym visit</option><option value="home">Household errands</option></select>
 <progress id="ready-demo-progress" aria-label="Sample checklist progress" max="5" value="0"></progress>
 <div class="ready-demo-list" id="ready-demo-list"><label class="ready-demo-item"><input type="checkbox"><span>Travel documents if needed</span></label><label class="ready-demo-item"><input type="checkbox"><span>Phone and charger</span></label><label class="ready-demo-item"><input type="checkbox"><span>Weather-appropriate clothes</span></label><label class="ready-demo-item"><input type="checkbox"><span>Toiletries</span></label><label class="ready-demo-item"><input type="checkbox"><span>Check the departure time</span></label></div>
 <p class="ready-demo-status" role="status" aria-live="polite">Start checking off your essentials.</p>
-<button type="button" class="ready-demo-reset">Reset checklist</button>
+<div class="ready-demo-tools"><button type="button" class="ready-demo-copy-button">Copy checklist</button><button type="button" class="ready-demo-reset">Reset checklist</button></div><label class="ready-copy-fallback" hidden>Copy this checklist manually<textarea rows="6" readonly></textarea></label><p class="ready-copy-status" role="status" aria-live="polite"></p><div class="ready-demo-result" hidden><strong>All ready!</strong><p>Create your own reminders and shared plans in ReadyKin.</p><a href="https://apps.apple.com/app/id719622441">Get ReadyKin on the App Store</a></div>
 <noscript><p>Enable JavaScript to switch sample plans and update progress.</p></noscript>
 </div>
 </section>
@@ -292,6 +292,7 @@
 </div>
 </div>
 </section>
+<dialog class="ready-shot-viewer" id="ready-shot-viewer" aria-labelledby="ready-shot-title"><div class="ready-shot-header"><h2 id="ready-shot-title">ReadyKin screenshot</h2><button type="button" data-shot-close aria-label="Close screenshot preview">×</button></div><div class="ready-shot-stage"><img data-shot-image="" alt="ReadyKin reminder timeline" decoding="async" height="1651" loading="lazy" src="/images/readykin/story-reminders.webp" width="760"/></div><p data-shot-caption></p><div class="ready-shot-actions"><button type="button" data-shot-prev>← Previous</button><span data-shot-count aria-live="polite"></span><button type="button" data-shot-next>Next →</button><a data-shot-original="" href="/images/readykin/story-reminders.webp">Open original image</a></div></dialog>
 </main>
 
 <footer class="site-footer"><div class="footer-inner">
