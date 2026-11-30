@@ -622,3 +622,22 @@ html.website-nav-measured #try-readykin,html.website-nav-measured #features,html
 /* Keep the story carousel's endpoint controls focusable. */
 .stories-section .round-button[aria-disabled=true]{opacity:.42;cursor:default;transform:none;box-shadow:none}
 .ready-demo-stage .ready-plan-board{margin-top:1.35rem}
+
+
+/* Editorial refinement: a practical product story with stronger text contrast. */
+.hero .hero-copy{min-width:0}
+.hero .hero-copy h1{line-height:1.02;letter-spacing:-.055em}
+.hero .hero-highlight{line-height:1.12;transform:none;padding:.55rem .85rem;margin-block:clamp(1rem,2.5vw,1.5rem)}
+.hero .hero-lede{max-width:55ch;color:#55475a;line-height:1.72;font-size:clamp(1rem,1.55vw,1.14rem)}
+.hero .hero-meta{color:#5f5265;line-height:1.5;font-size:.8rem}
+.hero .hero-actions{gap:.75rem}
+#features .section-heading h2{line-height:1.1;text-wrap:balance}
+#features .section-heading>p{color:#55475a;max-width:62ch;line-height:1.65}
+#features .feature-grid{gap:clamp(.8rem,1.7vw,1.2rem)}
+#features .feature-card{min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:.85rem;padding:clamp(1.1rem,2.5vw,1.5rem);background:#fffefd;border:1px solid #c6b7cd;border-radius:20px;box-shadow:0 6px 16px #2d17360d}
+#features .feature-card h3{font-size:1.12rem;line-height:1.35;letter-spacing:-.02em;color:#2d1736;margin:.1rem 0 .45rem;overflow-wrap:anywhere}
+#features .feature-card p{font-size:.94rem;line-height:1.6;color:#514655;overflow-wrap:anywhere}
+#features .feature-card h3 a{text-decoration:underline;text-decoration-color:#8c6c9d;text-underline-offset:.18em}
+#features .feature-card h3 a:focus-visible{outline:3px solid #76518e;outline-offset:3px}
+#features .feature-card .feature-icon{width:48px;height:48px;border-radius:15px}
+@media(max-width:600px){.hero .hero-highlight{font-size:clamp(1.55rem,6.8vw,2.2rem);max-width:100%;box-sizing:border-box}.hero .hero-lede{font-size:1rem}#features .feature-card{grid-template-columns:48px minmax(0,1fr);align-items:start;gap:.9rem}#features .feature-card h3{font-size:1.05rem}}
