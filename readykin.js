@@ -83,8 +83,8 @@
             storyFrame=0;
             const left=track.scrollLeft, remaining=track.scrollWidth-track.clientWidth-left;
             const atStart=left<=2, atEnd=remaining<=2;
-            if(prev.disabled!==atStart)prev.disabled=atStart;
-            if(next.disabled!==atEnd)next.disabled=atEnd;
+            prev.setAttribute('aria-disabled',String(atStart));
+            next.setAttribute('aria-disabled',String(atEnd));
         };
         const scheduleControls=()=>{if(!storyFrame)storyFrame=window.requestAnimationFrame(updateControls);};
         const distance = () => {
@@ -97,8 +97,9 @@
             left: direction * distance(),
             behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
         });
-        prev.addEventListener('click', () => scroll(-1));
-        next.addEventListener('click', () => scroll(1));
+        prev.disabled=next.disabled=false;
+        prev.addEventListener('click', () => {if(prev.getAttribute('aria-disabled')!=='true')scroll(-1);});
+        next.addEventListener('click', () => {if(next.getAttribute('aria-disabled')!=='true')scroll(1);});
         track.addEventListener('scroll', scheduleControls, { passive: true });
         window.addEventListener('resize', scheduleControls, { passive: true });
         if (typeof ResizeObserver !== 'undefined') {
@@ -138,8 +139,8 @@
     resetAll.type='button';resetAll.className='ready-demo-reset';resetAll.textContent='Reset all sample plans';
     root.querySelector('.ready-demo-tools').append(resetAll);
     const planBoard=document.createElement('section'), boardHeading=document.createElement('h3'), boardNote=document.createElement('p'), planGrid=document.createElement('div');
-    planBoard.className='ready-plan-board';boardHeading.textContent='Your preparation dashboard';boardNote.textContent='Choose a sample plan to continue where you left off. This dashboard stays in the open page only.';
-    planGrid.className='ready-plan-grid';planBoard.append(boardHeading,boardNote,planGrid);planSummary.after(planBoard);
+    planBoard.className='ready-plan-board';boardHeading.textContent='Your preparation dashboard';boardNote.textContent='Choose another sample plan to continue. Your checklist progress stays in this open page only.';
+    planGrid.className='ready-plan-grid';planBoard.append(boardHeading,boardNote,planGrid);root.querySelector('.ready-demo-stage').append(planBoard);
     const planLabels={weekend:['Weekend trip','01'],work:['Workday','02'],pet:['Pet care','03'],camping:['Camping trip','04'],gym:['Gym visit','05'],home:['Household errands','06']};
     const planCards=Object.create(null);
     for(const key of Object.keys(examples)){
