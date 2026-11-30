@@ -46,12 +46,29 @@
     const prev = document.getElementById('storyPrev');
     const next = document.getElementById('storyNext');
     if (track && prev && next) {
-        const distance = () => Math.max(280, Math.min(track.clientWidth * 0.72, 440));
+        const updateControls = () => {
+            const remaining = track.scrollWidth - track.clientWidth - track.scrollLeft;
+            prev.disabled = track.scrollLeft <= 2;
+            next.disabled = remaining <= 2;
+        };
+        const distance = () => {
+            const cards = track.querySelectorAll('.story-card');
+            return cards.length > 1
+                ? Math.abs(cards[1].offsetLeft - cards[0].offsetLeft)
+                : track.clientWidth;
+        };
         const scroll = (direction) => track.scrollBy({
             left: direction * distance(),
             behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
         });
         prev.addEventListener('click', () => scroll(-1));
         next.addEventListener('click', () => scroll(1));
+        track.addEventListener('scroll', updateControls, { passive: true });
+        window.addEventListener('resize', updateControls, { passive: true });
+        if (typeof ResizeObserver !== 'undefined') {
+            const observer = new ResizeObserver(updateControls);
+            observer.observe(track);
+        }
+        updateControls();
     }
 })();
