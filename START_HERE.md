@@ -35,12 +35,12 @@ For browser tests, follow README's optional commands. The test suite covers the 
 
 ## 4. Publish with GitHub Pages
 
-The included `.github/workflows/pages.yml` always builds and validates on pushes and pull requests. **Deployment through this workflow is disabled until you explicitly enable it.** This guard does not disable an existing branch-based Pages publisher: switch Pages to GitHub Actions before the first push of the new source, so the whole source directory is not accidentally published.
+The included `.github/workflows/pages.yml` is manual-only. Pushes and pull requests do not start hosted validation. **Deployment requires an explicit manual dispatch on the default branch and `ENABLE_PAGES_DEPLOY=true`.** Run website and optional browser tests locally. This guard does not disable an existing branch-based Pages publisher: use the GitHub Actions Pages source so the whole source directory is not accidentally published.
 
 1. In the repository, open **Settings → Pages** and choose **GitHub Actions** as the source. Keep the custom domain `beforeleaving.app` and verify that HTTPS is enabled. Do not create or change DNS records blindly: retain the working custom-domain setup.
 2. Review the `github-pages` environment's allowed deployment branches in GitHub. Only your intended default branch should deploy.
 3. In **Settings → Secrets and variables → Actions → Variables**, add `ENABLE_PAGES_DEPLOY` with value `true` when you are ready.
-4. Push the reviewed changes to the default branch, or run the workflow manually on that branch. The job publishes **dist/**, not source files.
+4. Push the reviewed changes to the default branch, then open Actions → Publish ReadyKin manually → Run workflow on that branch only when you want to publish. The job publishes **dist/**, not source files. Manual hosted publishing may consume Actions minutes.
 5. Optional: add `ENABLE_INDEXNOW` with value `true` only when you also want automatic notifications after successful deployment. Leave unset for the first deployment; verify the site first.
 
 The workflow uses GitHub's Pages actions and its repository-provided token. No personal token needs to be embedded. Nothing has been pushed, activated or deployed from this delivery.

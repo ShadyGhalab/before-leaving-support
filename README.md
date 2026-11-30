@@ -2,7 +2,7 @@
 
 ReadyKin, formerly Before Leaving. Production origin: **https://beforeleaving.app**.
 
-**Start with [START_HERE.md](START_HERE.md).** This package contains editable source, generated website files, tests and an opt-in GitHub Pages deployment workflow. It has not been deployed or submitted to a search engine.
+**Start with [START_HERE.md](START_HERE.md).** This package contains editable source, generated website files, tests and a manual-only, opt-in GitHub Pages deployment workflow. It has not been deployed or submitted to a search engine.
 
 ## Preview and validate
 
@@ -75,3 +75,8 @@ Keep `.well-known/apple-app-site-association`, `app-ads.txt`, `CNAME`, the legac
 The original `scripts/sync-marketing-screenshots.sh` is retained. It imports assets from a sibling iOS repository. Re-review the affected images and regenerate intrinsic image dimensions when importing replacements. No fonts are bundled; the supplied social card is a rendered JPEG using owned screenshots and artwork.
 
 Support: support@beforeleaving.app
+
+
+## GitHub Actions minute budget
+
+Website validation is local-only during development. Pushes and pull requests do not launch the custom Pages workflow. To publish deliberately, first build and run the local checks above, then manually dispatch **Publish ReadyKin manually** on the default branch with `ENABLE_PAGES_DEPLOY=true`, or upload only `dist/` to the approved static host. Manual hosted publishing can still consume Actions minutes. The deployment workflow retains lightweight build/staging/asset validation; browser tests are not run by the hosted workflow. Existing site hosting and domain settings are unchanged.
