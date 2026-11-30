@@ -63,9 +63,14 @@
         if (typeof ResizeObserver !== 'undefined') new ResizeObserver(measureNav).observe(nav);
         window.addEventListener('resize',measureNav,{passive:true});
         measureNav();
-        const updateNav = () => nav.classList.toggle('scrolled', window.scrollY > 18);
+        let navFrame=0, previousScrolled=null;
+        const updateNav=()=>{
+            navFrame=0;
+            const scrolled=window.scrollY>18;
+            if(scrolled!==previousScrolled){nav.classList.toggle('scrolled',scrolled);previousScrolled=scrolled;}
+        };
         updateNav();
-        window.addEventListener('scroll', updateNav, { passive: true });
+        window.addEventListener('scroll',()=>{if(!navFrame)navFrame=window.requestAnimationFrame(updateNav);},{passive:true});
     }
     // The source CSS reveal treatment is intentionally overridden: no JS-dependent hidden text.
     document.querySelectorAll('.reveal').forEach(element => element.classList.add('visible'));
@@ -73,11 +78,15 @@
     const prev = document.getElementById('storyPrev');
     const next = document.getElementById('storyNext');
     if (track && prev && next) {
+        let storyFrame=0;
         const updateControls = () => {
-            const remaining = track.scrollWidth - track.clientWidth - track.scrollLeft;
-            prev.disabled = track.scrollLeft <= 2;
-            next.disabled = remaining <= 2;
+            storyFrame=0;
+            const left=track.scrollLeft, remaining=track.scrollWidth-track.clientWidth-left;
+            const atStart=left<=2, atEnd=remaining<=2;
+            if(prev.disabled!==atStart)prev.disabled=atStart;
+            if(next.disabled!==atEnd)next.disabled=atEnd;
         };
+        const scheduleControls=()=>{if(!storyFrame)storyFrame=window.requestAnimationFrame(updateControls);};
         const distance = () => {
             const cards = track.querySelectorAll('.story-card');
             return cards.length > 1
@@ -90,10 +99,10 @@
         });
         prev.addEventListener('click', () => scroll(-1));
         next.addEventListener('click', () => scroll(1));
-        track.addEventListener('scroll', updateControls, { passive: true });
-        window.addEventListener('resize', updateControls, { passive: true });
+        track.addEventListener('scroll', scheduleControls, { passive: true });
+        window.addEventListener('resize', scheduleControls, { passive: true });
         if (typeof ResizeObserver !== 'undefined') {
-            const observer = new ResizeObserver(updateControls);
+            const observer = new ResizeObserver(scheduleControls);
             observer.observe(track);
         }
         updateControls();
@@ -168,7 +177,10 @@
     const reset = () => {
         const items = examples[scenario.value] || examples.weekend;
         const [file,title,alt] = previews[scenario.value] || previews.weekend;
-        preview.src = '/images/readykin/' + file; preview.alt = alt; previewTitle.textContent = title;
+        const imagePath='/images/readykin/'+file;
+        if(preview.getAttribute('src')!==imagePath)preview.src=imagePath;
+        if(preview.alt!==alt)preview.alt=alt;
+        if(previewTitle.textContent!==title)previewTitle.textContent=title;
         list.replaceChildren(...items.map(item => {
             const label = document.createElement('label'), input = document.createElement('input'), text = document.createElement('span');
             label.className = 'ready-demo-item'; input.type = 'checkbox'; input.checked=!!sessionPlans[scenario.value]?.[items.indexOf(item)]; text.textContent = item;
