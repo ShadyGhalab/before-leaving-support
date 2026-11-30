@@ -601,3 +601,9 @@ button { font: inherit; }
 #ready-shot-viewer [data-shot-caption]{overflow-wrap:anywhere}
 #ready-shot-viewer [data-shot-original]{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#ready-shot-viewer,#ready-shot-viewer *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Scenario-specific next step, separate from the App Store action. */
+.ready-demo .ready-demo-result .ready-next-guide{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem .85rem;margin:.5rem .35rem 0 0;background:#fffefd;color:#3a2144;border:1px solid #76518e;border-radius:9px;font-size:.88rem;font-weight:800;text-decoration:underline;text-underline-offset:3px;box-sizing:border-box;text-align:center;overflow-wrap:anywhere}
+.ready-demo .ready-demo-result .ready-next-guide:focus-visible{outline:3px solid #76518e;outline-offset:3px}
+@media(max-width:480px){.ready-demo .ready-demo-result .ready-next-guide{width:100%;margin-right:0}}
