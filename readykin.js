@@ -81,9 +81,23 @@
     const scenario = root.querySelector('#ready-demo-scenario'), list = root.querySelector('#ready-demo-list'), progress = root.querySelector('#ready-demo-progress'), count = root.querySelector('[data-ready-count]'), status = root.querySelector('.ready-demo-status');
     const examples = {"weekend":["Travel documents if needed","Phone and charger","Weather-appropriate clothes","Toiletries","Check the departure time"],"work":["Keys and wallet","Phone and charger","Work laptop","Lunch or water bottle","Check your first appointment"],"pet":["Food and water","Lead or carrier","Waste bags","Medication if prescribed","Confirm the care schedule"],"camping":["Tent and sleeping gear","Water and meals","Weather-appropriate layers","Torch and spare power","Check campsite rules"],"gym":["Training clothes and shoes","Water bottle","Towel","Locker essentials","Check the planned workout"],"home":["Shopping list","Reusable bags","Keys and wallet","Check opening hours","Plan the route"]};
     const result = root.querySelector('.ready-demo-result'), copyStatus = root.querySelector('.ready-copy-status'), fallback = root.querySelector('.ready-copy-fallback');
+    // Keep example checklist states in memory only, never in browser storage.
+    const sessionPlans = Object.create(null);
+    const planSummary = document.createElement('p');
+    planSummary.setAttribute('aria-live','polite');
+    progress.after(planSummary);
+    const resetAll = document.createElement('button');
+    resetAll.type='button';resetAll.className='ready-demo-reset';resetAll.textContent='Reset all sample plans';
+    root.querySelector('.ready-demo-tools').append(resetAll);
+    function showSessionProgress(){
+        const done = Object.keys(examples).filter(key=>sessionPlans[key]?.length===examples[key].length&&sessionPlans[key].every(Boolean)).length;
+        planSummary.textContent=done+' of '+Object.keys(examples).length+' sample plans ready in this page. Switch scenarios to continue your other plans; closing or reloading the page clears them.';
+    }
     const update = () => {
         const boxes = [...list.querySelectorAll('input[type="checkbox"]')], checked = boxes.filter(b => b.checked).length;
+        if(Object.hasOwn(examples,scenario.value))sessionPlans[scenario.value]=boxes.map(b=>b.checked);
         progress.max = boxes.length; progress.value = checked; count.textContent = checked + ' of ' + boxes.length + ' ready';
+        showSessionProgress();
         result.hidden = checked !== boxes.length;
         fallback.hidden = true;
         copyStatus.textContent = '';
@@ -97,7 +111,7 @@
         preview.src = '/images/readykin/' + file; preview.alt = alt; previewTitle.textContent = title;
         list.replaceChildren(...items.map(item => {
             const label = document.createElement('label'), input = document.createElement('input'), text = document.createElement('span');
-            label.className = 'ready-demo-item'; input.type = 'checkbox'; text.textContent = item;
+            label.className = 'ready-demo-item'; input.type = 'checkbox'; input.checked=!!sessionPlans[scenario.value]?.[items.indexOf(item)]; text.textContent = item;
             label.append(input, text); return label;
         }));
         update();
@@ -152,7 +166,8 @@
  });
 }
     scenario.addEventListener('change', reset); list.addEventListener('change', update);
-    root.querySelector('.ready-demo-reset').addEventListener('click', reset);
+    root.querySelector('.ready-demo-reset').addEventListener('click',()=>{delete sessionPlans[scenario.value];reset();});
+    resetAll.addEventListener('click',()=>{for(const key of Object.keys(sessionPlans))delete sessionPlans[key];reset();});
     try{const requested=new URL(window.location.href).searchParams.get('demo-scenario');if(requested!==null&&Object.hasOwn(examples,requested))scenario.value=requested;}catch{}
     reset();
 })();
