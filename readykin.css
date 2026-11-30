@@ -594,3 +594,10 @@ button { font: inherit; }
 .ready-demo .ready-plan-card[data-complete=true] .ready-plan-detail{color:#405414}
 .ready-demo .ready-plan-card:focus-visible{outline:3px solid #76518e;outline-offset:3px}
 @media(max-width:360px){.ready-demo .ready-plan-grid{grid-template-columns:minmax(0,1fr)}.ready-demo .ready-plan-card{min-height:85px}}
+
+/* Keep gallery navigation focusable even at the ends. */
+#ready-shot-viewer [data-shot-prev][aria-disabled=true],#ready-shot-viewer [data-shot-next][aria-disabled=true]{opacity:.5;cursor:default}
+#ready-shot-viewer [data-shot-prev],#ready-shot-viewer [data-shot-next],#ready-shot-viewer [data-shot-close]{min-height:44px;min-width:44px;white-space:normal;overflow-wrap:anywhere}
+#ready-shot-viewer [data-shot-caption]{overflow-wrap:anywhere}
+#ready-shot-viewer [data-shot-original]{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#ready-shot-viewer,#ready-shot-viewer *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
