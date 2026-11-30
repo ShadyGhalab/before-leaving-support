@@ -248,7 +248,7 @@
 /* Accessible screenshot viewer; original links remain the fallback. */
 (() => {
   'use strict';
-  const dialog=document.getElementById("ready-shot-viewer"),links=[...document.querySelectorAll(".story-image-wrap a")],defaultDescription="ReadyKin screenshot";
+  const dialog=document.getElementById("ready-shot-viewer"),links=[...document.querySelectorAll(".ready-hero-image-link, .story-image-wrap a")],defaultDescription="ReadyKin screenshot";
   if(!dialog||typeof dialog.showModal!=='function'||!links.length)return;
   const get=n=>dialog.querySelector('[data-shot-'+n+']');
   const image=get('image'),caption=get('caption'),count=get('count'),previous=get('prev'),next=get('next'),close=get('close'),original=get('original');
