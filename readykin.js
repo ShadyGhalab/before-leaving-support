@@ -129,8 +129,31 @@
             fallback.hidden = false; const field = fallback.querySelector('textarea'); field.value = checklistText(); field.focus(); field.select(); copyStatus.textContent = 'Download unavailable. Copy the selected text manually.';
         } finally { if(url) setTimeout(() => URL.revokeObjectURL(url), 1000); }
     });
+
+/* Explicit, local challenge sharing. Never publish automatically. */
+{
+ const button=document.createElement('button'), feedback=document.createElement('p'), fallback=document.createElement('textarea');
+ button.type='button';button.textContent="Share sample plan";button.className="ready-demo-copy-button";
+ feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');
+ fallback.readOnly=true;fallback.rows=4;fallback.hidden=true;fallback.setAttribute('aria-label',"Sample plan text");
+ fallback.style.width='100%';fallback.style.boxSizing='border-box';
+ root.querySelector('.ready-demo-tools').append(button,feedback,fallback);
+ let busy=false;
+ button.addEventListener('click',async()=>{
+   if(busy)return;busy=true;fallback.hidden=true;feedback.textContent='';
+   try{
+     let text=(()=>'Try this ReadyKin sample checklist (example only):\n'+checklistText()+'\nMake your own plan with ReadyKin.')();
+     const url=new URL(window.location.href);url.search='';if(Object.hasOwn(examples,scenario.value))url.searchParams.set('demo-scenario',scenario.value);url.hash="#try-readykin";text+='\n'+url.href;
+     if(typeof navigator.share==='function'){try{await navigator.share({text});feedback.textContent='Share completed.';return;}catch(error){if(error?.name==='AbortError'){feedback.textContent='Share canceled.';return;}}}
+     try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(text);feedback.textContent='Copied. You can paste it into a message.';}
+     catch{fallback.value=text;fallback.hidden=false;fallback.focus();fallback.select();feedback.textContent='Copy the selected text manually.';}
+   }catch{feedback.textContent='Sharing is unavailable. Please try again.';}
+   finally{busy=false;}
+ });
+}
     scenario.addEventListener('change', reset); list.addEventListener('change', update);
     root.querySelector('.ready-demo-reset').addEventListener('click', reset);
+    try{const requested=new URL(window.location.href).searchParams.get('demo-scenario');if(requested!==null&&Object.hasOwn(examples,requested))scenario.value=requested;}catch{}
     reset();
 })();
 
