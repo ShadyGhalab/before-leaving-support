@@ -72,3 +72,29 @@
         updateControls();
     }
 })();
+
+/* Local sample checklist — no network calls or persistent state. */
+(() => {
+    'use strict';
+    const root = document.getElementById('try-readykin');
+    if (!root) return;
+    const scenario = root.querySelector('#ready-demo-scenario'), list = root.querySelector('#ready-demo-list'), progress = root.querySelector('#ready-demo-progress'), count = root.querySelector('[data-ready-count]'), status = root.querySelector('.ready-demo-status');
+    const examples = {"weekend":["Travel documents if needed","Phone and charger","Weather-appropriate clothes","Toiletries","Check the departure time"],"work":["Keys and wallet","Phone and charger","Work laptop","Lunch or water bottle","Check your first appointment"],"pet":["Food and water","Lead or carrier","Waste bags","Medication if prescribed","Confirm the care schedule"]};
+    const update = () => {
+        const boxes = [...list.querySelectorAll('input[type="checkbox"]')], checked = boxes.filter(b => b.checked).length;
+        progress.max = boxes.length; progress.value = checked; count.textContent = checked + ' of ' + boxes.length + ' ready';
+        status.textContent = checked === boxes.length ? 'Sample plan complete! You can choose another situation.' : checked ? (boxes.length - checked) + ' items left on your sample plan.' : 'Start checking off your essentials.';
+    };
+    const reset = () => {
+        const items = examples[scenario.value] || examples.weekend;
+        list.replaceChildren(...items.map(item => {
+            const label = document.createElement('label'), input = document.createElement('input'), text = document.createElement('span');
+            label.className = 'ready-demo-item'; input.type = 'checkbox'; text.textContent = item;
+            label.append(input, text); return label;
+        }));
+        update();
+    };
+    scenario.addEventListener('change', reset); list.addEventListener('change', update);
+    root.querySelector('.ready-demo-reset').addEventListener('click', reset);
+    reset();
+})();
