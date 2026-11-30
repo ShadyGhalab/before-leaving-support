@@ -81,6 +81,18 @@
     const scenario = root.querySelector('#ready-demo-scenario'), list = root.querySelector('#ready-demo-list'), progress = root.querySelector('#ready-demo-progress'), count = root.querySelector('[data-ready-count]'), status = root.querySelector('.ready-demo-status');
     const examples = {"weekend":["Travel documents if needed","Phone and charger","Weather-appropriate clothes","Toiletries","Check the departure time"],"work":["Keys and wallet","Phone and charger","Work laptop","Lunch or water bottle","Check your first appointment"],"pet":["Food and water","Lead or carrier","Waste bags","Medication if prescribed","Confirm the care schedule"],"camping":["Tent and sleeping gear","Water and meals","Weather-appropriate layers","Torch and spare power","Check campsite rules"],"gym":["Training clothes and shoes","Water bottle","Towel","Locker essentials","Check the planned workout"],"home":["Shopping list","Reusable bags","Keys and wallet","Check opening hours","Plan the route"]};
     const result = root.querySelector('.ready-demo-result'), copyStatus = root.querySelector('.ready-copy-status'), fallback = root.querySelector('.ready-copy-fallback');
+    const nextGuide=document.createElement('a');
+    nextGuide.className='ready-next-guide';
+    const guideRoutes={
+        weekend:['Explore trip packing lists','/packing-list-app/'],
+        work:['Explore location reminders','/location-reminders/'],
+        pet:['Explore everyday reminders and care features','/features/'],
+        camping:['Explore weather-aware packing ideas','/weather-packing-list/'],
+        gym:['Explore Apple Watch reminders','/apple-watch-reminders/'],
+        home:['Explore leaving-home checklists','/before-leaving-checklist/']
+    };
+    result.append(nextGuide);
+
     // Keep example checklist states in memory only, never in browser storage.
     const sessionPlans = Object.create(null);
     const planSummary = document.createElement('p');
@@ -117,6 +129,9 @@
         progress.max = boxes.length; progress.value = checked; count.textContent = checked + ' of ' + boxes.length + ' ready';
         showSessionProgress();
         result.hidden = checked !== boxes.length;
+        const guide=guideRoutes[scenario.value]||guideRoutes.weekend;
+        nextGuide.textContent=guide[0];nextGuide.href=guide[1];
+
         fallback.hidden = true;
         copyStatus.textContent = '';
         status.textContent = checked === boxes.length ? 'Sample plan complete! You can choose another situation.' : checked ? (boxes.length - checked) + ' items left on your sample plan.' : 'Start checking off your essentials.';
