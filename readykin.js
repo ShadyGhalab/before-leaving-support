@@ -89,8 +89,12 @@
         copyStatus.textContent = '';
         status.textContent = checked === boxes.length ? 'Sample plan complete! You can choose another situation.' : checked ? (boxes.length - checked) + ' items left on your sample plan.' : 'Start checking off your essentials.';
     };
+    const previews = {"weekend":["story-travel.webp","Trip preparation","ReadyKin trip packing list"],"work":["story-reminders.webp","Plan the workday","ReadyKin reminder timeline"],"pet":["story-pet.webp","Care routines","ReadyKin pet care screen"],"camping":["story-travel.webp","Prepare for a trip","ReadyKin trip packing list"],"gym":["story-reminders.webp","Keep routines close","ReadyKin reminder timeline"],"home":["story-errands.webp","Everyday errands","ReadyKin errands screen"]};
+    const preview = root.querySelector('[data-ready-preview]'), previewTitle = root.querySelector('[data-ready-preview-title]');
     const reset = () => {
         const items = examples[scenario.value] || examples.weekend;
+        const [file,title,alt] = previews[scenario.value] || previews.weekend;
+        preview.src = '/images/readykin/' + file; preview.alt = alt; previewTitle.textContent = title;
         list.replaceChildren(...items.map(item => {
             const label = document.createElement('label'), input = document.createElement('input'), text = document.createElement('span');
             label.className = 'ready-demo-item'; input.type = 'checkbox'; text.textContent = item;
