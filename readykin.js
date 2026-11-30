@@ -79,10 +79,14 @@
     const root = document.getElementById('try-readykin');
     if (!root) return;
     const scenario = root.querySelector('#ready-demo-scenario'), list = root.querySelector('#ready-demo-list'), progress = root.querySelector('#ready-demo-progress'), count = root.querySelector('[data-ready-count]'), status = root.querySelector('.ready-demo-status');
-    const examples = {"weekend":["Travel documents if needed","Phone and charger","Weather-appropriate clothes","Toiletries","Check the departure time"],"work":["Keys and wallet","Phone and charger","Work laptop","Lunch or water bottle","Check your first appointment"],"pet":["Food and water","Lead or carrier","Waste bags","Medication if prescribed","Confirm the care schedule"]};
+    const examples = {"weekend":["Travel documents if needed","Phone and charger","Weather-appropriate clothes","Toiletries","Check the departure time"],"work":["Keys and wallet","Phone and charger","Work laptop","Lunch or water bottle","Check your first appointment"],"pet":["Food and water","Lead or carrier","Waste bags","Medication if prescribed","Confirm the care schedule"],"camping":["Tent and sleeping gear","Water and meals","Weather-appropriate layers","Torch and spare power","Check campsite rules"],"gym":["Training clothes and shoes","Water bottle","Towel","Locker essentials","Check the planned workout"],"home":["Shopping list","Reusable bags","Keys and wallet","Check opening hours","Plan the route"]};
+    const result = root.querySelector('.ready-demo-result'), copyStatus = root.querySelector('.ready-copy-status'), fallback = root.querySelector('.ready-copy-fallback');
     const update = () => {
         const boxes = [...list.querySelectorAll('input[type="checkbox"]')], checked = boxes.filter(b => b.checked).length;
         progress.max = boxes.length; progress.value = checked; count.textContent = checked + ' of ' + boxes.length + ' ready';
+        result.hidden = checked !== boxes.length;
+        fallback.hidden = true;
+        copyStatus.textContent = '';
         status.textContent = checked === boxes.length ? 'Sample plan complete! You can choose another situation.' : checked ? (boxes.length - checked) + ' items left on your sample plan.' : 'Start checking off your essentials.';
     };
     const reset = () => {
@@ -94,7 +98,21 @@
         }));
         update();
     };
+    root.querySelector('.ready-demo-copy-button').addEventListener('click', async () => {
+        const heading = scenario.options[scenario.selectedIndex]?.textContent || 'My sample checklist';
+        const text = heading + '\n' + [...list.querySelectorAll('input[type="checkbox"]')].map(box => (box.checked ? '[x] ' : '[ ] ') + box.nextElementSibling.textContent).join('\n');
+        try {
+            if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+            await navigator.clipboard.writeText(text);
+            fallback.hidden = true; copyStatus.textContent = 'Checklist copied.';
+        } catch {
+            fallback.hidden = false; const field = fallback.querySelector('textarea'); field.value = text; field.focus(); field.select();
+            copyStatus.textContent = 'Copy the selected checklist text manually.';
+        }
+    });
     scenario.addEventListener('change', reset); list.addEventListener('change', update);
     root.querySelector('.ready-demo-reset').addEventListener('click', reset);
     reset();
 })();
+
+(()=>{'use strict';const dialog=document.getElementById('ready-shot-viewer'),links=[...document.querySelectorAll('.story-image-wrap a')];if(!dialog||typeof dialog.showModal!=='function'||!links.length)return;const get=n=>dialog.querySelector('[data-shot-'+n+']'),image=get('image'),caption=get('caption'),previous=get('prev'),next=get('next'),close=get('close');let index=0,opener=null;function show(i){index=Math.max(0,Math.min(links.length-1,i));const link=links[index],thumb=link.querySelector('img');image.src=link.href;image.alt=thumb?.alt||link.getAttribute('aria-label')||'ReadyKin screenshot';caption.textContent=image.alt;get('count').textContent=(index+1)+' / '+links.length;get('original').href=link.href;previous.disabled=index===0;next.disabled=index===links.length-1;}links.forEach((link,i)=>link.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;e.preventDefault();opener=link;show(i);if(!dialog.open)dialog.showModal();close.focus();}));previous.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));close.addEventListener('click',()=>dialog.close());dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();show(index-1)}else if(e.key==='ArrowRight'){e.preventDefault();show(index+1)}});dialog.addEventListener('close',()=>{image.removeAttribute('src');opener?.focus();opener=null;});})();
