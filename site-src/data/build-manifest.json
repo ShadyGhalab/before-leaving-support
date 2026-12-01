@@ -17,7 +17,7 @@
       "file": "location-reminders/index.html",
       "title": "Location-Based Reminders for iPhone | ReadyKin",
       "indexable": true,
-      "sha256": "d6f55b2848c25840967d627daafac51392be2f7ad95b6cbaa8b9da7ab8cb40c7"
+      "sha256": "be7dc585ca6fbf372f46a4a664782b2d7d23b6c18e1fbccb5743f0ce7e17a575"
     },
     "/family-packing-list/": {
       "file": "family-packing-list/index.html",
@@ -41,7 +41,7 @@
       "file": "before-leaving-checklist/index.html",
       "title": "Before-Leaving Checklist & Reminder App | ReadyKin",
       "indexable": true,
-      "sha256": "3952884397eac3696b520dcafcebd80a89f322ab72bec2d399201933fbc1a310"
+      "sha256": "48c55c208fbac130165c5fe036adb6e301c2f4a262adfb8eeba617b78fdcaa1a"
     },
     "/shared-travel-checklist/": {
       "file": "shared-travel-checklist/index.html",
@@ -71,7 +71,7 @@
       "file": "guides/weekend-trip-packing-checklist/index.html",
       "title": "Weekend Trip Packing Checklist | ReadyKin Guide",
       "indexable": true,
-      "sha256": "1d3ac0ad36410095b1d72548380fe299c32fb841828071ff30a1edbeb09c02de"
+      "sha256": "6db184a8f6793735d54c2e2093efb15b5b79467b063b263790adffea9ec9f7af"
     },
     "/guides/leaving-home-checklist/": {
       "file": "guides/leaving-home-checklist/index.html",
@@ -81,7 +81,7 @@
     },
     "/guides/camping-packing-checklist/": {
       "file": "guides/camping-packing-checklist/index.html",
-      "title": "Camping Packing Checklist \u2013 Plan and Print | ReadyKin",
+      "title": "Camping Packing Checklist – Plan and Print | ReadyKin",
       "indexable": true,
       "sha256": "6332f0f78b31fea8d31db24f1cad2a0b5e70d900f4baa11edf3b742c8712f9ed",
       "language": "en",
@@ -105,7 +105,7 @@
     },
     "/guides/ski-trip-packing-checklist/": {
       "file": "guides/ski-trip-packing-checklist/index.html",
-      "title": "Ski Trip Packing Checklist \u2013 Plan and Print | ReadyKin",
+      "title": "Ski Trip Packing Checklist – Plan and Print | ReadyKin",
       "indexable": true,
       "sha256": "59cb551160b99eacad3b34d2e746f33138d13b2eb21b012dfead826a253d99a7",
       "language": "en",

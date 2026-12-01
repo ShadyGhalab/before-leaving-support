@@ -278,7 +278,10 @@ def build_guides() -> None:
             if next_guide['slug']==g['slug'] or not any(other['slug']==next_guide['slug'] for other in GUIDES):
                 raise ValueError(f'Invalid related guide: {g["slug"]}')
             next_link=f'<p class="reading-link"><a href="/guides/{e(next_guide["slug"])}/">{e(next_guide["label"])}</a></p>'
-        body=f'''<main id="main">{header}<article class="section-shell guide-article"><p class="guide-intro">{e(g['intro'])}</p>
+        quick_start = ''
+        if g.get('quick_start'):
+            quick_start = f'<nav class="landing-actions" aria-label="Guide quick actions">{button("guide-hero",campaign=g["slug"])}<a class="text-link" href="/packing-list-app/">Explore packing list features</a></nav>'
+        body=f'''<main id="main">{header}<article class="section-shell guide-article"><p class="guide-intro">{e(g['intro'])}</p>{quick_start}
 <section class="browser-checklist" data-checklist data-checklist-title="{e(g['title'].split(' | ')[0])}"><h2>Your starting list</h2><p class="checklist-disclosure">This browser checklist is separate from the app. Checks last only while this page stays open; nothing is saved to ReadyKin or sent to a server.</p><div class="checklist-toolbar" hidden><p data-progress aria-live="polite">0 of {n} checked</p><div><button type="button" class="secondary-button" data-copy-list>Copy list</button><button type="button" class="secondary-button" data-print-list>Print</button><button type="button" class="text-button" data-reset-list>Reset checks</button></div></div><div class="checklist-groups">{''.join(groups)}</div><p data-copy-status class="small-note" role="status"></p><textarea data-copy-fallback hidden aria-label="Checklist text — select and copy" rows="12" readonly></textarea></section>{prose}<section class="prose-block"><h2>Make the list part of your routine.</h2><p>Use this example as a starting point, then create the reminders or packing list you need in ReadyKin. The buttons above copy or print the website checklist; they do not import it automatically into the app.</p>{button('guide',campaign=g['slug'])}</section>{next_link}</article><section class="section-shell topic-section"><h2>Find the right tool for the next step.</h2>{page_cards(g['related'])}</section></main>'''
         save_page(path,g['title'],g['description'],body,breadcrumb=bc)
 

@@ -163,8 +163,8 @@
     "kicker": "Reminders by place",
     "practical_guide": {
       "slug": "leaving-home-checklist",
-      "label": "Try the interactive leaving-home checklist",
-      "copy": "If your main goal is remembering what to bring, prepare a short departure checklist first. Use a location or time reminder to support that routine."
+      "label": "Try the free interactive departure checklist",
+      "copy": "If you want a reminder to bring your keys or lunch, start with a short checklist and an advance timed alert. Save arrival or departure triggers for tasks tied to a place."
     }
   },
   {
@@ -482,7 +482,12 @@
       "packing-list-app",
       "family-packing-list"
     ],
-    "kicker": "Everyday preparation"
+    "kicker": "Everyday preparation",
+    "practical_guide": {
+      "slug": "leaving-home-checklist",
+      "label": "Try the free interactive leaving-home checklist",
+      "copy": "Start with a short keys, phone and bag check in your browser. You can copy or print it, then create your own reminders and checklist in ReadyKin."
+    }
   },
   {
     "slug": "shared-travel-checklist",
