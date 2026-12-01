@@ -41,6 +41,15 @@ def main():
         nonlocal checks
         checks+=1
         if not condition:errors.append(message)
+    asset_versions=manifest.get('asset_versions', {})
+    expected_assets={'readykin.css','discovery.css','readykin.js','discovery.js'}
+    check(set(asset_versions)==expected_assets,'Missing or unexpected versioned asset mapping')
+    for source, filename in asset_versions.items():
+        src=ROOT/source; target=ROOT/filename
+        digest=hashlib.sha256(src.read_bytes()).hexdigest() if src.is_file() else ''
+        expected=f'{src.stem}.{digest[:16]}{src.suffix}'
+        check(source in expected_assets and filename==expected,f'Wrong asset fingerprint: {filename}')
+        check(target.is_file() and src.is_file() and target.read_bytes()==src.read_bytes(),f'Stale versioned asset: {filename}')
     for path,entry in manifest['pages'].items():
         src=ROOT/entry['file'];check(src.is_file(),f'{path}: missing HTML file')
         if not src.is_file():continue
@@ -65,6 +74,12 @@ def main():
             check(p.meta('referrer')==['no-referrer'],f'{path}: invite/404 referrer policy is not private')
             continue
         check('noindex' not in robots,f'{path}: accidentally noindexed')
+        styles={x.get('href') for x in p.tags['link'] if x.get('rel')=='stylesheet'}
+        scripts={x.get('src') for x in p.tags['script']}
+        for source, filename in asset_versions.items():
+            check('/'+filename in (styles if source.endswith('.css') else scripts),f'{path}: missing versioned asset {filename}')
+        if path=='/':
+            check(any(x.get('id')=='readykin-hero-critical' for x in p.tags['style']), 'Homepage critical hero styles missing')
         titles[p.title].append(path);descs[p.meta('description')[0]].append(path)
         if not 25<=len(p.title)<=72:warnings.append(f'{path}: review title length ({len(p.title)} characters); not a ranking rule')
         if not 105<=len(p.meta('description')[0])<=175:warnings.append(f'{path}: review description length ({len(p.meta("description")[0])}); not a ranking rule')

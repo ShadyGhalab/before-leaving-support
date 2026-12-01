@@ -1,79 +1,79 @@
 {
   "/": {
-    "sha256": "90a0268c666a94a80d56ddcd5dbbd6c8b51342b48bc5579969ef7c99d682b15b",
-    "lastmod": "2026-11-30"
+    "sha256": "9ce43cc53ba74f555ad9e2b193ae53851fac9158b662e09d276b8b096038c846",
+    "lastmod": "2026-12-01"
   },
   "/packing-list-app/": {
-    "sha256": "240142d47593d21cd854f55094bbb90a8056106805e1dc7d9c27ae4cfe55ef51",
-    "lastmod": "2026-11-13"
+    "sha256": "20869996e134ec37b1bc9e7899d16fcbd506e9984361a8b7016c35e96db14f61",
+    "lastmod": "2026-12-01"
   },
   "/location-reminders/": {
-    "sha256": "011f32abc5dd3875afc3b10b0100519a79321c774e1298fc95c4c37b5dfc69ce",
-    "lastmod": "2026-11-13"
+    "sha256": "811293dd45db1ae172fb2e126ce1d2eb2781b70534f69d0bea0cc67ca4026f2c",
+    "lastmod": "2026-12-01"
   },
   "/family-packing-list/": {
-    "sha256": "5f351b3c742e31fe00fe65379c35c37c5a5627af209cf85d254fb05c4134c757",
-    "lastmod": "2026-11-13"
+    "sha256": "c81768609c71a575302a4423716cb48e7d71029741a24d59f7218ee5783db894",
+    "lastmod": "2026-12-01"
   },
   "/ai-packing-list/": {
-    "sha256": "8e0c9063fc5a9e9e9bc9631bdb1d44c66ca0c271fc94a4c9cb68aa1bd23d2786",
-    "lastmod": "2026-11-13"
+    "sha256": "1ae76cc8809aaf30ffd51e0e4544038f5c8f409617d3e19d24c10c912a255035",
+    "lastmod": "2026-12-01"
   },
   "/weather-packing-list/": {
-    "sha256": "5faa00ea8db1a565c0ad3dbe71fb9606c21ef58629c63ded59d0e0501ab4cb9d",
-    "lastmod": "2026-11-13"
+    "sha256": "15393be3f51466b44d94b952267eadd4429b68560a0e2ef85d4fa50f21749875",
+    "lastmod": "2026-12-01"
   },
   "/before-leaving-checklist/": {
-    "sha256": "695320e39b84863b8246443c0a880fc6eea72798e7c9e391759fb36ccafdd1fb",
-    "lastmod": "2026-11-13"
+    "sha256": "cab09926e1f312a68e2fb19b2137a5f3113a7e6fc1fb316cb313e0801addc88d",
+    "lastmod": "2026-12-01"
   },
   "/shared-travel-checklist/": {
-    "sha256": "dc8586dcd524958d566ed9a62216eecf2d1e1e884b0716d84a8bd193075c658c",
-    "lastmod": "2026-11-13"
+    "sha256": "daa782f380bc5f241803a5034e18d82a2bf2c7ac35ce7b475db36eb3dae5f849",
+    "lastmod": "2026-12-01"
   },
   "/apple-watch-reminders/": {
-    "sha256": "a407d8b19bc66f9d8129689d45532a4dc0799cdc4b0ac50bd45a34e0262dd920",
-    "lastmod": "2026-11-13"
+    "sha256": "7184bd3de7c606f4873cedb81fb4f3bbd06c4dc9d8c35f802b2399aff63a11c9",
+    "lastmod": "2026-12-01"
   },
   "/features/": {
-    "sha256": "7a7027d5ef06c8847f08dac387a7778b3563ea62374fc66fa6b10b3e0cf2c646",
-    "lastmod": "2026-11-13"
+    "sha256": "00bb9003f09eaf1afc4abc67f7b307f6ea58d6d787011553f620912d344649b5",
+    "lastmod": "2026-12-01"
   },
   "/guides/": {
-    "sha256": "f13bb2d7c2290d506f474f717e2c2a463b83ed71a164579f7a7ebed74e8e9a9b",
-    "lastmod": "2026-11-13"
+    "sha256": "c74ef824b266690a87e88884e0287d29a993df51435de9a669e8e7988472db8a",
+    "lastmod": "2026-12-01"
   },
   "/guides/weekend-trip-packing-checklist/": {
-    "sha256": "ea4c227e2c5e8b88326a4758293290087d78b3596e49be8542d0dabbfc8422ca",
-    "lastmod": "2026-11-13"
+    "sha256": "7d57d3469e259f728588681847900476dd9f97a90262645ce9f3b3219ec83a86",
+    "lastmod": "2026-12-01"
   },
   "/guides/leaving-home-checklist/": {
-    "sha256": "d34789b97c1e65d9a7caf12a61f4e5517824b552ed3c48dc3b8b9d499fd7f021",
-    "lastmod": "2026-11-13"
+    "sha256": "c74cf72c0f00ad3e6574314958c0848a2d82df1f82e77cf95463a19414340b7e",
+    "lastmod": "2026-12-01"
   },
   "/faq.html": {
-    "sha256": "e8c14bcd85de17e7527931a1dd7714ffe81b7d76d042dc2b913d0d716735243f",
-    "lastmod": "2026-11-13"
+    "sha256": "e530b2595fe92010a58ee7fabb740ce78460defc6c4e5347ab176b67c2160eec",
+    "lastmod": "2026-12-01"
   },
   "/about/": {
-    "sha256": "2d506dd7604460bb695786f4d6c0bd49b32fdab3adfe532e3aed0beef042f7d2",
-    "lastmod": "2026-11-13"
+    "sha256": "9d79aef182f03ac21ba22ce79c0f06a13b8a8d45103276094751ea6d0457d9a4",
+    "lastmod": "2026-12-01"
   },
   "/press.html": {
-    "sha256": "d09c6fd423b7a778af970935cf73b0eb14912577c8ccc1ebbbd9a6291fd3e41f",
-    "lastmod": "2026-11-13"
+    "sha256": "c7aef8ddbb0389bf8b43b5611dbd568116f8f66f6f2fbb4e2515104f75e2e54d",
+    "lastmod": "2026-12-01"
   },
   "/changelog.html": {
-    "sha256": "1254bff0144766ab2dbb15477b12f1e36d80d663b67c2e862537e28325dbcd6c",
-    "lastmod": "2026-11-13"
+    "sha256": "e67680f615eb0387708b01c047cda2612897e7adc1cc75c04101d03a098b2d3e",
+    "lastmod": "2026-12-01"
   },
   "/privacy.html": {
-    "sha256": "a6a9d9227adc84d5498a68ad119d5365a2e49787a8632ba7c13218b0bcb6c12c",
-    "lastmod": "2026-11-13"
+    "sha256": "fcc22fc5859f00247980d70354c3738aba6d9e3c6cab32070b78b0a2e5456afc",
+    "lastmod": "2026-12-01"
   },
   "/terms.html": {
-    "sha256": "b49bb4b60e89f4085ea158ca3f055f0ca14f565c940ef97fae8b5a1028377da1",
-    "lastmod": "2026-11-13"
+    "sha256": "74e2c061b64035a20ce234e7c52b6b41a3487652a23c3a9d1264e71bc9e2d871",
+    "lastmod": "2026-12-01"
   },
   "/join.html": {
     "sha256": "98857272aea4657fb26f9f93ec52116fce305a49c5cf7024fb10f8b9d9569203",
@@ -84,11 +84,11 @@
     "lastmod": "2026-11-13"
   },
   "/ai-assistants/": {
-    "sha256": "c9363ce23c64ea9559c399046a5819a2968e53db5abfbcf984b44620e44de5fd",
-    "lastmod": "2026-11-13"
+    "sha256": "a2c7d307eaf6c488898361c4c348342bfba79c7b15b35c3ba51cc49845de52b0",
+    "lastmod": "2026-12-01"
   },
   "/site-map/": {
-    "sha256": "2e8731a469c419d5fe44c0df3bbcfe3b20a8da52a0a96e0b823474bbde540f52",
-    "lastmod": "2026-11-13"
+    "sha256": "f71255e473f1d76d17b47d56db4b95aef413c7a61ee2fd939b9dfbaa30a0f466",
+    "lastmod": "2026-12-01"
   }
 }

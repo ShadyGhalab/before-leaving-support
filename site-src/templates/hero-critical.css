@@ -1,0 +1,21 @@
+/* First-paint hero layout: kept in the HTML so stale external CSS cannot break it. */
+.hero.section-shell{position:relative;isolation:isolate;box-sizing:border-box;min-height:0;padding-top:clamp(100px,9vw,128px);padding-bottom:clamp(32px,5vw,64px)}
+.hero .hero-orb{z-index:0;pointer-events:none}
+.hero .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(1.25rem,3.8vw,3.5rem);align-items:center;min-height:0}
+.hero .hero-copy{min-width:0;padding:0}
+.hero .hero-copy.reveal{opacity:1;transform:none}
+.hero .hero-copy h1{font-size:clamp(3.2rem,7vw,7.3rem);line-height:1.04;overflow-wrap:anywhere}
+.hero .hero-highlight{box-sizing:border-box;max-width:100%;font-size:clamp(1.8rem,3vw,3rem);line-height:1.12;transform:none}
+.hero .hero-lede{max-width:55ch;line-height:1.65}
+.hero .hero-demo-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.45rem .8rem;text-decoration:underline;text-underline-offset:3px;font-weight:750}
+.hero .ready-hero-showcase{position:relative;z-index:1;box-sizing:border-box;min-width:0;width:min(100%,570px);margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(.65rem,1.5vw,1.1rem);padding:clamp(.75rem,2vw,1.35rem);background:linear-gradient(145deg,#432c55,#211128);color:#fffefd;border:1px solid #6d527f;border-radius:clamp(18px,3vw,30px);box-shadow:0 18px 48px #29173226}
+.hero .ready-hero-showcase-kicker{grid-column:1/-1;margin:0 0 .25rem;color:#f4eafa;font:italic clamp(1rem,1.8vw,1.25rem)/1.4 Georgia,serif;text-align:center}
+.hero .ready-hero-preview{box-sizing:border-box;min-width:0;margin:0;display:grid;gap:.6rem;align-content:start}
+.hero .ready-hero-image-link{box-sizing:border-box;display:block;width:100%;min-width:0;background:#fffefd;border:1px solid #d5c7dd;padding:4px;border-radius:9px;overflow:visible;text-decoration:none}
+.hero .ready-hero-image-link img{display:block;position:static;width:100%;max-width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;border:0;border-radius:0;transform:none;box-shadow:none}
+.hero .ready-hero-image-link:focus-visible{outline:3px solid #d9ff35;outline-offset:3px}
+.hero .ready-hero-preview figcaption{display:grid;gap:.25rem;min-width:0;margin:0;padding:0 .2rem .15rem;color:#f4eafa;text-align:center;line-height:1.35;overflow-wrap:anywhere}
+.hero .ready-hero-preview figcaption strong{display:block;font-size:.92rem;color:#fffefd}
+.hero .ready-hero-preview figcaption span{display:block;font-size:.76rem;color:#e2d5ee}
+@media(max-width:860px){.hero .hero-grid{grid-template-columns:minmax(0,1fr);gap:1.5rem}.hero .hero-copy{text-align:center}.hero .hero-copy h1{font-size:clamp(3rem,10vw,6.1rem)}.hero .hero-highlight{font-size:clamp(1.7rem,5.5vw,2.55rem)}.hero .hero-lede{margin-inline:auto}.hero .hero-actions{justify-content:center}.hero .hero-meta{justify-content:center}.hero .ready-hero-showcase{width:min(100%,560px)}}
+@media(max-width:540px){.hero.section-shell{padding-top:96px}.hero .hero-copy h1{font-size:clamp(2.85rem,11.8vw,4.7rem)}.hero .ready-hero-showcase{grid-template-columns:minmax(0,1fr);width:min(100%,340px);gap:1.05rem;padding:.85rem}.hero .ready-hero-preview{width:100%;max-width:290px;justify-self:center}.hero .hero-orb{display:none}}
