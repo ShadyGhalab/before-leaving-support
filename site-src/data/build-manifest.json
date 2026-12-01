@@ -5,79 +5,79 @@
       "file": "index.html",
       "title": "ReadyKin | Smart Reminders, Packing Lists & Shared Trips",
       "indexable": true,
-      "sha256": "9ce43cc53ba74f555ad9e2b193ae53851fac9158b662e09d276b8b096038c846"
+      "sha256": "0b88b777f3024a429efbbde655a62c596e6640c1a4141f97a36a3a5d7276d646"
     },
     "/packing-list-app/": {
       "file": "packing-list-app/index.html",
       "title": "Packing List App for iPhone & Shared Trips | ReadyKin",
       "indexable": true,
-      "sha256": "207dd9eb3ded3b6b368a9c68f22f49f50936f04ceaa8ef300869ca688c243a48"
+      "sha256": "a03f5254a81ae7414d0312d47ba4de7fbf1b363f007bb454e2032abebdc22602"
     },
     "/location-reminders/": {
       "file": "location-reminders/index.html",
       "title": "Location-Based Reminders for iPhone | ReadyKin",
       "indexable": true,
-      "sha256": "32e030c55d16d9bb2e5ff6f080efd7820cc9fb4a2b8cd4045b4fcf8761adc396"
+      "sha256": "be7dc585ca6fbf372f46a4a664782b2d7d23b6c18e1fbccb5743f0ce7e17a575"
     },
     "/family-packing-list/": {
       "file": "family-packing-list/index.html",
       "title": "Family Packing List App for iPhone | ReadyKin",
       "indexable": true,
-      "sha256": "c81768609c71a575302a4423716cb48e7d71029741a24d59f7218ee5783db894"
+      "sha256": "6c3020edc34dd6046d100c3b6c0aa21a5240a3467016e1ab50e5dc54d14ee7ab"
     },
     "/ai-packing-list/": {
       "file": "ai-packing-list/index.html",
       "title": "AI Packing List & Trip Planning for iPhone | ReadyKin",
       "indexable": true,
-      "sha256": "1ae76cc8809aaf30ffd51e0e4544038f5c8f409617d3e19d24c10c912a255035"
+      "sha256": "58dabe58c7ac4633dc4a8ce9eef5993ce339cb7925f4adbb518a64bb9484669e"
     },
     "/weather-packing-list/": {
       "file": "weather-packing-list/index.html",
       "title": "Weather-Aware Packing & Reminder Ideas | ReadyKin",
       "indexable": true,
-      "sha256": "15393be3f51466b44d94b952267eadd4429b68560a0e2ef85d4fa50f21749875"
+      "sha256": "534cffb392c6c91e114ccbb02107f631c2816baea679855db3d1c1dfe91618e9"
     },
     "/before-leaving-checklist/": {
       "file": "before-leaving-checklist/index.html",
       "title": "Before-Leaving Checklist & Reminder App | ReadyKin",
       "indexable": true,
-      "sha256": "46d512d68385281390a4eee24d0dbd102d54249715219cd8da2a41dff6deb41a"
+      "sha256": "48c55c208fbac130165c5fe036adb6e301c2f4a262adfb8eeba617b78fdcaa1a"
     },
     "/shared-travel-checklist/": {
       "file": "shared-travel-checklist/index.html",
       "title": "Shared Travel Checklists & Packing Lists | ReadyKin",
       "indexable": true,
-      "sha256": "daa782f380bc5f241803a5034e18d82a2bf2c7ac35ce7b475db36eb3dae5f849"
+      "sha256": "e75dd52dcce83c7edbf0d3da5a89753726e5361c0779c23421c41bb8b4fc361f"
     },
     "/apple-watch-reminders/": {
       "file": "apple-watch-reminders/index.html",
       "title": "Apple Watch Reminders & Checklists | ReadyKin",
       "indexable": true,
-      "sha256": "7184bd3de7c606f4873cedb81fb4f3bbd06c4dc9d8c35f802b2399aff63a11c9"
+      "sha256": "904e3255cec823d098965a73a577daac1ba3536ac3777f8bd1c959b101f85d33"
     },
     "/features/": {
       "file": "features/index.html",
       "title": "ReadyKin Features | Reminders, Packing & Shared Planning",
       "indexable": true,
-      "sha256": "00bb9003f09eaf1afc4abc67f7b307f6ea58d6d787011553f620912d344649b5"
+      "sha256": "5526b1c046a3d682f97aeb53d90bf833614370519a2e07c765e9d54d8f9bab27"
     },
     "/guides/": {
       "file": "guides/index.html",
       "title": "Practical Packing & Leaving-Home Checklists | ReadyKin",
       "indexable": true,
-      "sha256": "b00ce6c6c89ea8032f85a8cdb8a3170b09b53895353d5d6316146d3393e94e3f"
+      "sha256": "65e29c5fb7a233df7991b2d2db64a9f46594f86e39a7cf5e701e419a7dab1509"
     },
     "/guides/weekend-trip-packing-checklist/": {
       "file": "guides/weekend-trip-packing-checklist/index.html",
       "title": "Weekend Trip Packing Checklist | ReadyKin Guide",
       "indexable": true,
-      "sha256": "d5a925582b3016107906d8adc8c233a7cd8b758d0379471c121e7caacc19c232"
+      "sha256": "6db184a8f6793735d54c2e2093efb15b5b79467b063b263790adffea9ec9f7af"
     },
     "/guides/leaving-home-checklist/": {
       "file": "guides/leaving-home-checklist/index.html",
       "title": "Leaving Home Checklist: A Simple Final Check | ReadyKin",
       "indexable": true,
-      "sha256": "26d3ad8a0fee9eb6bf0e1c1a73954d2b170f8e82d9e9e362dfef94dfa2b26aab"
+      "sha256": "50a4f9d8e22e93b853ef508b04e043af1c5ecf50d7e4d3221177ec56d9e6e2ce"
     },
     "/guides/camping-packing-checklist/": {
       "file": "guides/camping-packing-checklist/index.html",
@@ -131,37 +131,43 @@
       "file": "faq.html",
       "title": "ReadyKin Help & FAQ | Reminders, Trips and App Support",
       "indexable": true,
-      "sha256": "e530b2595fe92010a58ee7fabb740ce78460defc6c4e5347ab176b67c2160eec"
+      "sha256": "32512530d941c1d4b3545986528c05a86ff0d81ccaf9de7c48ae77291de92b4e"
     },
     "/about/": {
       "file": "about/index.html",
       "title": "About ReadyKin | Formerly the Before Leaving App",
       "indexable": true,
-      "sha256": "9d79aef182f03ac21ba22ce79c0f06a13b8a8d45103276094751ea6d0457d9a4"
+      "sha256": "c790f60e7837e55ae328c5acdbbdc34dad47f6516c4f94d51060f15fe266bba2"
     },
     "/press.html": {
       "file": "press.html",
       "title": "ReadyKin Press Kit | App Facts, Icons & Screenshots",
       "indexable": true,
-      "sha256": "c7aef8ddbb0389bf8b43b5611dbd568116f8f66f6f2fbb4e2515104f75e2e54d"
+      "sha256": "d176858ab2a23d7c7934183048635c172ff2d3ffa3a5666d6cc80c67f1037832"
     },
     "/changelog.html": {
       "file": "changelog.html",
       "title": "ReadyKin Release Notes & Historical Website Updates",
       "indexable": true,
-      "sha256": "e67680f615eb0387708b01c047cda2612897e7adc1cc75c04101d03a098b2d3e"
+      "sha256": "75e1a19e9ace85f3a03308245db6266883dc67e6d6fb7ef950a82a090b2104f2"
     },
     "/privacy.html": {
       "file": "privacy.html",
       "title": "Privacy Policy | ReadyKin",
       "indexable": true,
-      "sha256": "015f609480305a633037d1d70d63d30c639aecb3bb777515291cb9df3be3545e"
+      "sha256": "9a3cb19dde7ed976e9c4992c8728d750a3a35c4f109bac65bf06821a2df5cd03"
     },
     "/terms.html": {
       "file": "terms.html",
       "title": "Terms of Service | ReadyKin",
       "indexable": true,
-      "sha256": "74e2c061b64035a20ce234e7c52b6b41a3487652a23c3a9d1264e71bc9e2d871"
+      "sha256": "c75e5b636db170189ba8ac69678e18955e14e54ac6155a40510623c64a66f5c2"
+    },
+    "/delete-account.html": {
+      "file": "delete-account.html",
+      "title": "Delete Your Account | ReadyKin",
+      "indexable": true,
+      "sha256": "72d9251bdfd38c1299c566b908b4ddb50a6728cffaf7d21d4a25b0ddf454d509"
     },
     "/join.html": {
       "file": "join.html",
@@ -179,13 +185,13 @@
       "file": "ai-assistants/index.html",
       "title": "Use ReadyKin with ChatGPT, Claude and AI coding agents",
       "indexable": true,
-      "sha256": "a2c7d307eaf6c488898361c4c348342bfba79c7b15b35c3ba51cc49845de52b0"
+      "sha256": "525e4415418638d0c781c5866054e6132927802f3def232d13e70e236d2a12ac"
     },
     "/site-map/": {
       "file": "site-map/index.html",
       "title": "ReadyKin Site Map | Features, Checklists & Support",
       "indexable": true,
-      "sha256": "e824f2a35c8c5824dc12637c88fe3d47956856bed88be0cf26a9ebe9b3ffbbb5"
+      "sha256": "c0d931245999092f204a956bf4b872012d1b9ddbd41207dc804e58bd2fa08813"
     }
   },
   "indexnow_key_file": "b80ed8e15df862d5d662e85165191594.txt",
@@ -197,8 +203,27 @@
     "discovery.js": "discovery.d0d5d79da8718a41.js"
   },
   "changed_urls": [
-    "https://beforeleaving.app/before-leaving-checklist/",
+    "https://beforeleaving.app/",
+    "https://beforeleaving.app/packing-list-app/",
     "https://beforeleaving.app/location-reminders/",
-    "https://beforeleaving.app/guides/weekend-trip-packing-checklist/"
+    "https://beforeleaving.app/family-packing-list/",
+    "https://beforeleaving.app/ai-packing-list/",
+    "https://beforeleaving.app/weather-packing-list/",
+    "https://beforeleaving.app/before-leaving-checklist/",
+    "https://beforeleaving.app/shared-travel-checklist/",
+    "https://beforeleaving.app/apple-watch-reminders/",
+    "https://beforeleaving.app/features/",
+    "https://beforeleaving.app/guides/",
+    "https://beforeleaving.app/guides/weekend-trip-packing-checklist/",
+    "https://beforeleaving.app/guides/leaving-home-checklist/",
+    "https://beforeleaving.app/faq.html",
+    "https://beforeleaving.app/about/",
+    "https://beforeleaving.app/press.html",
+    "https://beforeleaving.app/changelog.html",
+    "https://beforeleaving.app/privacy.html",
+    "https://beforeleaving.app/terms.html",
+    "https://beforeleaving.app/delete-account.html",
+    "https://beforeleaving.app/ai-assistants/",
+    "https://beforeleaving.app/site-map/"
   ]
 }

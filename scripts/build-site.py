@@ -99,7 +99,7 @@ def footer() -> str:
 <div><h2>Plan together</h2><a href="/family-packing-list/">Family packing</a><a href="/shared-travel-checklist/">Shared travel checklists</a><a href="/location-reminders/">Location reminders</a><a href="/apple-watch-reminders/">Apple Watch reminders</a></div>
 <div><h2>Explore</h2><a href="/guides/">Practical checklists</a><a href="/features/">All features</a><a href="/about/">About ReadyKin</a><a href="/press.html">Press kit</a></div>
 <div><h2>Support</h2><a href="/ai-assistants/">Connect an AI assistant</a><a href="/faq.html">Help &amp; FAQ</a><a href="/changelog.html">Release notes</a><a href="mailto:{e(CONFIG['support_email'])}">Email support</a><a href="/site-map/">Site map</a></div></div>
-<div class="footer-links-row"><div class="footer-links"><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of service</a></div><p>© 2026 {e(CONFIG['developer'])}. All rights reserved.</p></div>
+<div class="footer-links-row"><div class="footer-links"><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of service</a><a href="/delete-account.html">Delete your account</a></div><p>© 2026 {e(CONFIG['developer'])}. All rights reserved.</p></div>
 </div></footer>'''
 
 
@@ -350,7 +350,7 @@ def build_changelog_legal() -> None:
     # Archive is visible on demand and excluded from snippets; no fresh release dates invented.
     body=f'<main id="main">{header}<article class="section-shell prose-document">{live}<details class="history-archive" data-nosnippet><summary>Historical website notes · 2013–January 2026</summary><p>These are archived entries from the previous website. They are not the current feature, language or system-requirements list. Refer to the App Store for current information.</p>{archive}</details><p>Need help with an update? <a href="/faq.html">Read the FAQ</a> or <a href="mailto:{e(CONFIG["support_email"])}">contact support</a>.</p></article>{closing()}</main>'
     save_page('/changelog.html','ReadyKin Release Notes & Historical Website Updates','Find the current ReadyKin release notes through the App Store and browse clearly labeled historical website updates from the former Before Leaving app.',body,breadcrumb=bc)
-    for slug,title,desc in [('privacy','Privacy Policy','Read the ReadyKin privacy policy, including the app’s data handling, third-party services, storage, sharing and available contact and deletion options.'),('terms','Terms of Service','Read the ReadyKin terms of service covering app use, accounts, purchases and responsibilities. Find the official terms and contact information here.')]:
+    for slug,title,desc in [('privacy','Privacy Policy','Read the ReadyKin privacy policy, including the app’s data handling, third-party services, storage, sharing and available contact and deletion options.'),('terms','Terms of Service','Read the ReadyKin terms of service covering app use, accounts, purchases and responsibilities. Find the official terms and contact information here.'),('delete-account','Delete Your Account','How to delete your ReadyKin account and its data on Android and iPhone, what is deleted, what is kept, and how to delete some data without deleting your account.')]:
         header,bc=intro('/'+slug+'.html',title,'Official information for the ReadyKin app.',title,kicker='ReadyKin')
         legal=(ROOT/'site-src/legal'/f'{slug}.html').read_text(encoding='utf-8')
         # No substantive legal changes are made by the site build.
