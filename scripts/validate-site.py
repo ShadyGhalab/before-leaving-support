@@ -55,7 +55,7 @@ def main():
         if not src.is_file():continue
         text=src.read_text();p=Page(text);pages[path]=p
         check(text.lstrip().lower().startswith('<!doctype html>'),f'{path}: doctype or raw front matter problem')
-        check(len(p.tags['html'])==1 and p.tags['html'][0].get('lang')=='en',f'{path}: missing document language')
+        check(len(p.tags['html'])==1 and p.tags['html'][0].get('lang')==entry.get('language','en'),f'{path}: missing or mismatched document language')
         check(len(p.tags['h1'])==1,f'{path}: expected one h1, found {len(p.tags["h1"])}')
         check(len(p.tags['main'])==1,f'{path}: expected one main landmark')
         check(len(p.ids)==len(set(p.ids)),f'{path}: duplicate IDs')
@@ -85,6 +85,14 @@ def main():
         if not 105<=len(p.meta('description')[0])<=175:warnings.append(f'{path}: review description length ({len(p.meta("description")[0])}); not a ranking rule')
         canon=[x['href'] for x in p.tags['link'] if x.get('rel')=='canonical']
         check(canon==[base+path],f'{path}: wrong canonical: {canon}')
+        if entry.get('alternates'):
+            alternates=entry['alternates']
+            tags=[(x.get('hreflang'),x.get('href')) for x in p.tags['link'] if x.get('rel')=='alternate' and x.get('hreflang')]
+            check(len(tags)==len(alternates) and dict(tags)==alternates,f'{path}: wrong hreflang set')
+            check(alternates.get(entry['language'])==base+path,f'{path}: missing self hreflang')
+            for lang,url in alternates.items():
+                target=manifest['pages'].get(urlsplit(url).path)
+                check(url.startswith(base+'/') and bool(target) and target.get('indexable') and target.get('alternates')==alternates,f'{path}: nonreciprocal hreflang {lang}')
         check(p.meta('og:url',True)==[base+path],f'{path}: wrong og:url')
         for key in ['og:title','og:description','og:image','og:image:width','og:image:height','og:image:alt']:
             check(len(p.meta(key,True))==1,f'{path}: missing {key}')

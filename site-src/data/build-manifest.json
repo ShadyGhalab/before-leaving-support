@@ -65,7 +65,7 @@
       "file": "guides/index.html",
       "title": "Practical Packing & Leaving-Home Checklists | ReadyKin",
       "indexable": true,
-      "sha256": "c74ef824b266690a87e88884e0287d29a993df51435de9a669e8e7988472db8a"
+      "sha256": "b00ce6c6c89ea8032f85a8cdb8a3170b09b53895353d5d6316146d3393e94e3f"
     },
     "/guides/weekend-trip-packing-checklist/": {
       "file": "guides/weekend-trip-packing-checklist/index.html",
@@ -78,6 +78,54 @@
       "title": "Leaving Home Checklist: A Simple Final Check | ReadyKin",
       "indexable": true,
       "sha256": "26d3ad8a0fee9eb6bf0e1c1a73954d2b170f8e82d9e9e362dfef94dfa2b26aab"
+    },
+    "/guides/camping-packing-checklist/": {
+      "file": "guides/camping-packing-checklist/index.html",
+      "title": "Camping Packing Checklist – Plan and Print | ReadyKin",
+      "indexable": true,
+      "sha256": "66d7a946e7d2faca39cfc778c41159e3a624a15f4fe45906f1584dfa60dc84cb",
+      "language": "en",
+      "alternates": {
+        "en": "https://beforeleaving.app/guides/camping-packing-checklist/",
+        "de": "https://beforeleaving.app/de/guides/camping-packing-checklist/",
+        "x-default": "https://beforeleaving.app/guides/camping-packing-checklist/"
+      }
+    },
+    "/de/guides/camping-packing-checklist/": {
+      "file": "de/guides/camping-packing-checklist/index.html",
+      "title": "Camping-Packliste zum Abhaken und Drucken | ReadyKin",
+      "indexable": true,
+      "sha256": "a7100a5da9f586df9753cb66fa3b3810f671c44b20416bdecd0d6dc244a24288",
+      "language": "de",
+      "alternates": {
+        "en": "https://beforeleaving.app/guides/camping-packing-checklist/",
+        "de": "https://beforeleaving.app/de/guides/camping-packing-checklist/",
+        "x-default": "https://beforeleaving.app/guides/camping-packing-checklist/"
+      }
+    },
+    "/guides/ski-trip-packing-checklist/": {
+      "file": "guides/ski-trip-packing-checklist/index.html",
+      "title": "Ski Trip Packing Checklist – Plan and Print | ReadyKin",
+      "indexable": true,
+      "sha256": "94c24d6453e6cfbcc6aa83e6d48726f460b45c88260410e8aea1e56b78080a1b",
+      "language": "en",
+      "alternates": {
+        "en": "https://beforeleaving.app/guides/ski-trip-packing-checklist/",
+        "de": "https://beforeleaving.app/de/guides/ski-trip-packing-checklist/",
+        "x-default": "https://beforeleaving.app/guides/ski-trip-packing-checklist/"
+      }
+    },
+    "/de/guides/ski-trip-packing-checklist/": {
+      "file": "de/guides/ski-trip-packing-checklist/index.html",
+      "title": "Skiurlaub-Packliste zum Abhaken | ReadyKin",
+      "indexable": true,
+      "sha256": "b7f736d47ba9feb6e13b758a5adcd997632c42686ee41bacdee06ab43bdf0e07",
+      "language": "de",
+      "alternates": {
+        "en": "https://beforeleaving.app/guides/ski-trip-packing-checklist/",
+        "de": "https://beforeleaving.app/de/guides/ski-trip-packing-checklist/",
+        "x-default": "https://beforeleaving.app/guides/ski-trip-packing-checklist/"
+      }
     },
     "/faq.html": {
       "file": "faq.html",
@@ -137,7 +185,7 @@
       "file": "site-map/index.html",
       "title": "ReadyKin Site Map | Features, Checklists & Support",
       "indexable": true,
-      "sha256": "f71255e473f1d76d17b47d56db4b95aef413c7a61ee2fd939b9dfbaa30a0f466"
+      "sha256": "e824f2a35c8c5824dc12637c88fe3d47956856bed88be0cf26a9ebe9b3ffbbb5"
     }
   },
   "indexnow_key_file": "b80ed8e15df862d5d662e85165191594.txt",
@@ -153,6 +201,12 @@
     "https://beforeleaving.app/guides/weekend-trip-packing-checklist/",
     "https://beforeleaving.app/guides/leaving-home-checklist/",
     "https://beforeleaving.app/packing-list-app/",
-    "https://beforeleaving.app/location-reminders/"
+    "https://beforeleaving.app/location-reminders/",
+    "https://beforeleaving.app/guides/camping-packing-checklist/",
+    "https://beforeleaving.app/de/guides/camping-packing-checklist/",
+    "https://beforeleaving.app/guides/ski-trip-packing-checklist/",
+    "https://beforeleaving.app/de/guides/ski-trip-packing-checklist/",
+    "https://beforeleaving.app/guides/",
+    "https://beforeleaving.app/site-map/"
   ]
 }
