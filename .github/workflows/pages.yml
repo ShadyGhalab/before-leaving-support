@@ -1,8 +1,14 @@
 name: Publish ReadyKin manually
 
-# Manual publishing only. Ordinary pushes and pull requests do not start hosted jobs.
+# Owner-requested publishing only. Ordinary source pushes and pull requests do not run hosted jobs.
+# The exact release marker below enables this explicitly requested publication.
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/releases/seo-final-20261201.txt'
 
 permissions:
   contents: read
