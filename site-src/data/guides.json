@@ -79,7 +79,8 @@
     "next_guide": {
       "slug": "leaving-home-checklist",
       "label": "Use the leaving-home checklist for your final departure check."
-    }
+    },
+    "quick_start": true
   },
   {
     "slug": "leaving-home-checklist",

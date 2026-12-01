@@ -1,0 +1,3 @@
+# Search-to-download improvements — 2026-12-01
+
+Prioritize the weekend trip guide, before-leaving and location reminders based on the earlier Search Console snapshot. These are editorial changes, not claims of ranking gains. Add a guide-level App Store action and feature link; add or refine practical checklist links on both landing pages. Keep source data, generated HTML, manifest hashes and page history in sync. No tracking network requests, workflows or fabricated App Store Connect provider token. Source replacement and SHA-256 checks passed; run the existing full build and validation before publishing.
