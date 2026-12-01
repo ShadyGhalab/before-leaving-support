@@ -40,7 +40,7 @@
     "lastmod": "2026-12-01"
   },
   "/guides/": {
-    "sha256": "c74ef824b266690a87e88884e0287d29a993df51435de9a669e8e7988472db8a",
+    "sha256": "b00ce6c6c89ea8032f85a8cdb8a3170b09b53895353d5d6316146d3393e94e3f",
     "lastmod": "2026-12-01"
   },
   "/guides/weekend-trip-packing-checklist/": {
@@ -49,6 +49,22 @@
   },
   "/guides/leaving-home-checklist/": {
     "sha256": "26d3ad8a0fee9eb6bf0e1c1a73954d2b170f8e82d9e9e362dfef94dfa2b26aab",
+    "lastmod": "2026-12-01"
+  },
+  "/guides/camping-packing-checklist/": {
+    "sha256": "66d7a946e7d2faca39cfc778c41159e3a624a15f4fe45906f1584dfa60dc84cb",
+    "lastmod": "2026-12-01"
+  },
+  "/de/guides/camping-packing-checklist/": {
+    "sha256": "a7100a5da9f586df9753cb66fa3b3810f671c44b20416bdecd0d6dc244a24288",
+    "lastmod": "2026-12-01"
+  },
+  "/guides/ski-trip-packing-checklist/": {
+    "sha256": "94c24d6453e6cfbcc6aa83e6d48726f460b45c88260410e8aea1e56b78080a1b",
+    "lastmod": "2026-12-01"
+  },
+  "/de/guides/ski-trip-packing-checklist/": {
+    "sha256": "b7f736d47ba9feb6e13b758a5adcd997632c42686ee41bacdee06ab43bdf0e07",
     "lastmod": "2026-12-01"
   },
   "/faq.html": {
@@ -88,7 +104,7 @@
     "lastmod": "2026-12-01"
   },
   "/site-map/": {
-    "sha256": "f71255e473f1d76d17b47d56db4b95aef413c7a61ee2fd939b9dfbaa30a0f466",
+    "sha256": "e824f2a35c8c5824dc12637c88fe3d47956856bed88be0cf26a9ebe9b3ffbbb5",
     "lastmod": "2026-12-01"
   }
 }

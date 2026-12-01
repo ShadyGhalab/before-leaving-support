@@ -1,0 +1,54 @@
+[
+  {
+    "path": "/guides/camping-packing-checklist/",
+    "title": "Camping Packing Checklist – Plan and Print | ReadyKin",
+    "h1": "Camping packing checklist",
+    "description": "Use an interactive camping checklist for shelter, sleeping gear, meals, clothing and departure tasks. Adapt, check, copy or print it before your trip.",
+    "language": "en",
+    "alternates": {
+      "en": "https://beforeleaving.app/guides/camping-packing-checklist/",
+      "de": "https://beforeleaving.app/de/guides/camping-packing-checklist/",
+      "x-default": "https://beforeleaving.app/guides/camping-packing-checklist/"
+    },
+    "template": "seasonal/en/camping-packing-checklist.html"
+  },
+  {
+    "path": "/de/guides/camping-packing-checklist/",
+    "title": "Camping-Packliste zum Abhaken und Drucken | ReadyKin",
+    "h1": "Packliste fürs Camping",
+    "description": "Interaktive Camping-Packliste für Zelt, Schlafausrüstung, Verpflegung, Kleidung und die Abfahrt. Passe die Liste an, kopiere oder drucke sie.",
+    "language": "de",
+    "alternates": {
+      "en": "https://beforeleaving.app/guides/camping-packing-checklist/",
+      "de": "https://beforeleaving.app/de/guides/camping-packing-checklist/",
+      "x-default": "https://beforeleaving.app/guides/camping-packing-checklist/"
+    },
+    "template": "seasonal/de/camping-packing-checklist.html"
+  },
+  {
+    "path": "/guides/ski-trip-packing-checklist/",
+    "title": "Ski Trip Packing Checklist – Plan and Print | ReadyKin",
+    "h1": "Ski holiday packing checklist",
+    "description": "Prepare for a ski holiday with a practical checklist for clothing, rented or owned equipment, travel documents and last-minute checks.",
+    "language": "en",
+    "alternates": {
+      "en": "https://beforeleaving.app/guides/ski-trip-packing-checklist/",
+      "de": "https://beforeleaving.app/de/guides/ski-trip-packing-checklist/",
+      "x-default": "https://beforeleaving.app/guides/ski-trip-packing-checklist/"
+    },
+    "template": "seasonal/en/ski-trip-packing-checklist.html"
+  },
+  {
+    "path": "/de/guides/ski-trip-packing-checklist/",
+    "title": "Skiurlaub-Packliste zum Abhaken | ReadyKin",
+    "h1": "Packliste für den Skiurlaub",
+    "description": "Plane deinen Skiurlaub mit einer praktischen Packliste für Kleidung, eigene oder gemietete Ausrüstung, Reisedokumente und letzte Kontrollen.",
+    "language": "de",
+    "alternates": {
+      "en": "https://beforeleaving.app/guides/ski-trip-packing-checklist/",
+      "de": "https://beforeleaving.app/de/guides/ski-trip-packing-checklist/",
+      "x-default": "https://beforeleaving.app/guides/ski-trip-packing-checklist/"
+    },
+    "template": "seasonal/de/ski-trip-packing-checklist.html"
+  }
+]

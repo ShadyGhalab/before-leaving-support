@@ -23,6 +23,7 @@ TEMPLATES = ROOT / 'site-src/templates'
 CONFIG = json.loads((DATA / 'site.json').read_text(encoding='utf-8'))
 PAGES = json.loads((DATA / 'landing-pages.json').read_text(encoding='utf-8'))
 GUIDES = json.loads((DATA / 'guides.json').read_text(encoding='utf-8'))
+SEASONAL = json.loads((DATA / 'seasonal-guides.json').read_text(encoding='utf-8'))
 FAQS = json.loads((DATA / 'faqs.json').read_text(encoding='utf-8'))
 IMAGES = json.loads((DATA / 'images.json').read_text(encoding='utf-8'))
 BASE = CONFIG['site_url'].rstrip('/')
@@ -255,6 +256,8 @@ def build_hubs() -> None:
     save_page('/features/','ReadyKin Features | Reminders, Packing & Shared Planning','Explore ReadyKin features for smart reminders, packing lists, shared trips, location alerts and everyday preparation. Find the workflow that fits your day.',body,breadcrumb=bc,page_type='CollectionPage')
     header,bc=intro('/guides/','Small checklists. Less to keep in your head.','Practical examples you can check in your browser, copy or print. No account needed. Adapt them to your day, then build your own routine in ReadyKin.','Checklists',kicker='ReadyKin guides')
     cards='<div class="topic-grid guide-grid">'+''.join(f'<a class="topic-card" href="/guides/{g["slug"]}/"><span class="topic-kicker">Practical checklist</span><h2>{e(g["h1"])}</h2><p>{e(g["description"])}</p><span class="topic-arrow" aria-hidden="true">↗</span></a>' for g in GUIDES)+'</div>'
+    seasonal_cards=''.join(f'<a class="topic-card" href="{e(g["path"])}" lang="{e(g["language"])}"><span class="topic-kicker">{("Packliste" if g["language"]=="de" else "Seasonal checklist")}</span><h2>{e(g["h1"])}</h2><p>{e(g["description"])}</p><span class="topic-arrow" aria-hidden="true">↗</span></a>' for g in SEASONAL)
+    cards=cards[:-6]+seasonal_cards+'</div>'
     save_page('/guides/','Practical Packing & Leaving-Home Checklists | ReadyKin','Find practical packing and leaving-home checklists from ReadyKin. Check items in your browser, copy a list or print it, then adapt it to your own routine.',f'<main id="main">{header}<section class="section-shell topic-section hub-topics"><h2>Try a checklist.</h2>{cards}</section>{closing()}</main>',breadcrumb=bc,page_type='CollectionPage')
 
 
@@ -278,6 +281,32 @@ def build_guides() -> None:
         body=f'''<main id="main">{header}<article class="section-shell guide-article"><p class="guide-intro">{e(g['intro'])}</p>
 <section class="browser-checklist" data-checklist data-checklist-title="{e(g['title'].split(' | ')[0])}"><h2>Your starting list</h2><p class="checklist-disclosure">This browser checklist is separate from the app. Checks last only while this page stays open; nothing is saved to ReadyKin or sent to a server.</p><div class="checklist-toolbar" hidden><p data-progress aria-live="polite">0 of {n} checked</p><div><button type="button" class="secondary-button" data-copy-list>Copy list</button><button type="button" class="secondary-button" data-print-list>Print</button><button type="button" class="text-button" data-reset-list>Reset checks</button></div></div><div class="checklist-groups">{''.join(groups)}</div><p data-copy-status class="small-note" role="status"></p><textarea data-copy-fallback hidden aria-label="Checklist text — select and copy" rows="12" readonly></textarea></section>{prose}<section class="prose-block"><h2>Make the list part of your routine.</h2><p>Use this example as a starting point, then create the reminders or packing list you need in ReadyKin. The buttons above copy or print the website checklist; they do not import it automatically into the app.</p>{button('guide',campaign=g['slug'])}</section>{next_link}</article><section class="section-shell topic-section"><h2>Find the right tool for the next step.</h2>{page_cards(g['related'])}</section></main>'''
         save_page(path,g['title'],g['description'],body,breadcrumb=bc)
+
+
+def build_seasonal_guides() -> None:
+    for guide in SEASONAL:
+        path=guide['path']
+        language=guide['language']
+        if not re.fullmatch(r'/(?:de/)?guides/[a-z0-9-]+/',path) or language not in ('en','de'):
+            raise ValueError(f'Unexpected seasonal guide: {path}')
+        if path in INDEX or (path.startswith('/de/') != (language=='de')):
+            raise ValueError(f'Duplicate or mismatched seasonal guide: {path}')
+        source=(TEMPLATES/guide['template']).resolve()
+        if not source.is_relative_to(TEMPLATES/'seasonal') or not source.is_file():
+            raise ValueError(f'Unexpected seasonal template: {source}')
+        html=source.read_text(encoding='utf-8')
+        for original, version in ASSET_FILES.items():
+            token='@@'+original+'@@'
+            if html.count(token)!=1:
+                raise ValueError(f'Missing or repeated asset placeholder: {source} {token}')
+            html=html.replace(token,version)
+        if '@@' in html:
+            raise ValueError(f'Unresolved template token: {source}')
+        file=path.lstrip('/')+'index.html'
+        target=ROOT/file
+        target.parent.mkdir(parents=True,exist_ok=True)
+        target.write_text(html,encoding='utf-8')
+        INDEX[path]={'file':file,'title':guide['title'],'indexable':True,'sha256':hashlib.sha256(html.encode()).hexdigest(),'language':language,'alternates':guide['alternates']}
 
 
 def build_faq() -> None:
@@ -470,7 +499,7 @@ def main() -> None:
     if not BASE.startswith('https://') or urlsplit(BASE).path:
         raise ValueError('site_url must be an HTTPS origin, without a path')
     version_assets()
-    build_home();build_landing_pages();build_hubs();build_guides();build_faq();build_about_press();build_changelog_legal();build_utility_pages();build_ai_assistants();build_site_map();build_crawler_files(args.date)
+    build_home();build_landing_pages();build_hubs();build_guides();build_seasonal_guides();build_faq();build_about_press();build_changelog_legal();build_utility_pages();build_ai_assistants();build_site_map();build_crawler_files(args.date)
 
 if __name__ == '__main__':
     main()
