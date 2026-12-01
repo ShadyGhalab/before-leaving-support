@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Copy only public website files to dist/. Never publish source, tests or reports."""
 from pathlib import Path
-import json, shutil
+import hashlib, json, re, shutil
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'dist'
 MARKER='.readykin-staged'
@@ -18,7 +18,16 @@ def main():
         'favicon.ico','favicon.png','apple-touch-icon.png','CNAME','.nojekyll',
         'robots.txt','sitemap.xml','app-ads.txt','.well-known/apple-app-site-association',
         manifest['indexnow_key_file']]
-    public.extend(manifest.get('asset_versions', {}).values())
+    # Retain previously published fingerprinted assets so older cached HTML stays usable.
+    versions = set(manifest.get('asset_versions', {}).values())
+    for candidate in ROOT.iterdir():
+        match = re.fullmatch(r'(readykin|discovery)\.([0-9a-f]{16})\.(css|js)', candidate.name)
+        if not match or not candidate.is_file() or candidate.is_symlink():
+            continue
+        if hashlib.sha256(candidate.read_bytes()).hexdigest()[:16] != match.group(2):
+            raise SystemExit(f'Invalid historical asset fingerprint: {candidate.name}')
+        versions.add(candidate.name)
+    public.extend(sorted(versions))
     if manifest.get('verification_file'):public.append(manifest['verification_file'])
     public.extend(str(p.relative_to(ROOT)) for p in (ROOT/'images').rglob('*') if p.is_file())
     for name in public:
