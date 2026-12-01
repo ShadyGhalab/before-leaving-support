@@ -11,13 +11,13 @@
       "file": "packing-list-app/index.html",
       "title": "Packing List App for iPhone & Shared Trips | ReadyKin",
       "indexable": true,
-      "sha256": "20869996e134ec37b1bc9e7899d16fcbd506e9984361a8b7016c35e96db14f61"
+      "sha256": "207dd9eb3ded3b6b368a9c68f22f49f50936f04ceaa8ef300869ca688c243a48"
     },
     "/location-reminders/": {
       "file": "location-reminders/index.html",
       "title": "Location-Based Reminders for iPhone | ReadyKin",
       "indexable": true,
-      "sha256": "811293dd45db1ae172fb2e126ce1d2eb2781b70534f69d0bea0cc67ca4026f2c"
+      "sha256": "e7777400722a981331d5a8933aac54a208774bdc724acfdbb4d30b1c7cd77cf1"
     },
     "/family-packing-list/": {
       "file": "family-packing-list/index.html",
@@ -151,6 +151,8 @@
   "changed_urls": [
     "https://beforeleaving.app/privacy.html",
     "https://beforeleaving.app/guides/weekend-trip-packing-checklist/",
-    "https://beforeleaving.app/guides/leaving-home-checklist/"
+    "https://beforeleaving.app/guides/leaving-home-checklist/",
+    "https://beforeleaving.app/packing-list-app/",
+    "https://beforeleaving.app/location-reminders/"
   ]
 }

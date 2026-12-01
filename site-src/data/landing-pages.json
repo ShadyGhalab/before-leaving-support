@@ -77,7 +77,12 @@
       "family-packing-list",
       "shared-travel-checklist"
     ],
-    "kicker": "Trip preparation"
+    "kicker": "Trip preparation",
+    "practical_guide": {
+      "slug": "weekend-trip-packing-checklist",
+      "label": "Try the interactive weekend trip packing checklist",
+      "copy": "Not ready to download an app? Start with a practical example you can check, copy or print in your browser."
+    }
   },
   {
     "slug": "location-reminders",
@@ -155,7 +160,12 @@
       "packing-list-app",
       "apple-watch-reminders"
     ],
-    "kicker": "Reminders by place"
+    "kicker": "Reminders by place",
+    "practical_guide": {
+      "slug": "leaving-home-checklist",
+      "label": "Try the interactive leaving-home checklist",
+      "copy": "If your main goal is remembering what to bring, prepare a short departure checklist first. Use a location or time reminder to support that routine."
+    }
   },
   {
     "slug": "family-packing-list",
