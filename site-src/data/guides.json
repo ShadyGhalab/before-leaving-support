@@ -38,6 +38,15 @@
           "A quick review of the forecast and your packing choices",
           "Keys, bag and the documents you need to reach your destination"
         ]
+      ],
+      [
+        "Adapt the list to your two-night trip",
+        [
+          "A small day bag for activities away from your accommodation",
+          "Personal medication or other health essentials you normally carry",
+          "A compact laundry or wet-clothes bag if useful",
+          "Check any applicable luggage or transport restrictions before packing"
+        ]
       ]
     ],
     "paragraphs": [
@@ -48,13 +57,29 @@
       [
         "Give late items their own reminder",
         "A checklist is easy to finish too early when the phone is still charging or an item is still in use. Keep those items unchecked and give yourself a time-based reminder before departure. The final check should confirm what is actually with you, not simply what you planned to pack."
+      ],
+      [
+        "What to pack for a two-night weekend",
+        "Start with two days of outfits, sleepwear, spare underwear and socks, a small toiletry kit, phone charger and the travel documents you need. Adjust the clothing to your activities and the forecast: a city weekend, a beach stay and a hiking trip need different extras. Keep everyday health essentials accessible instead of at the bottom of your bag."
+      ],
+      [
+        "Pack in three short sessions",
+        "A few days before leaving, check the booking, luggage allowance and weather. The night before, lay out clothing and gather toiletries. On departure day, check the items you could not pack earlier, such as your phone, charger and keys. This approach makes a short weekend packing list easier to finish without packing everything twice."
+      ],
+      [
+        "Separate the shared bag from personal items",
+        "If you are traveling with someone else, decide who is bringing shared toiletries, adapters and activity equipment. Keep your own documents and personal essentials on your own list. Use one agreed list for shared items, with an owner next to each task, rather than copying the same packing list for everyone."
       ]
     ],
     "related": [
       "packing-list-app",
       "family-packing-list",
       "weather-packing-list"
-    ]
+    ],
+    "next_guide": {
+      "slug": "leaving-home-checklist",
+      "label": "Use the leaving-home checklist for your final departure check."
+    }
   },
   {
     "slug": "leaving-home-checklist",
@@ -87,6 +112,15 @@
           "Confirmation of any care task you agreed to handle",
           "A check that the last-minute items are really in your bag"
         ]
+      ],
+      [
+        "Make tomorrow morning easier",
+        [
+          "Put the essentials you can prepare tonight in one place",
+          "Review the first appointment or activity on tomorrow's plan",
+          "Prepare a specific reminder for items still in use",
+          "Check which shared errands or care tasks have an agreed owner"
+        ]
       ]
     ],
     "paragraphs": [
@@ -97,12 +131,28 @@
       [
         "Use a reminder before the moment you need it",
         "Set a timed reminder with enough time to respond. Do not assume that a location departure alert will appear while you are still inside. For important tasks, check directly rather than relying on any one notification."
+      ],
+      [
+        "A simple morning departure routine",
+        "Divide the list into three groups: the essentials you take most days, the extra items needed today and any task that must be finished before you leave. Put the first group in a consistent place the night before. Review the second group against tomorrow's plans, and keep the last group short enough to check just before departure."
+      ],
+      [
+        "When to choose time-based or location-based reminders",
+        "A timed reminder works well for an item you need to pack before an appointment. An arrival reminder can be useful for an errand you need to do at a place. A departure alert is not a substitute for checking essentials before walking out of the door. For a time-sensitive task, set an earlier reminder and confirm the task directly."
+      ],
+      [
+        "Make a checklist you can reuse with other people",
+        "Agree who is responsible for a shared item or care task before you leave. A task marked ready should mean that it is actually complete, not merely planned. Keep personal essentials separate from the shared list and adapt the daily checklist when the schedule changes."
       ]
     ],
     "related": [
       "before-leaving-checklist",
       "location-reminders",
       "shared-travel-checklist"
-    ]
+    ],
+    "next_guide": {
+      "slug": "weekend-trip-packing-checklist",
+      "label": "Preparing for a trip? Try the weekend trip packing checklist."
+    }
   }
 ]
