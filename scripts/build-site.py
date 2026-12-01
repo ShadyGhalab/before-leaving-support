@@ -230,13 +230,19 @@ def build_landing_pages() -> None:
     for p in PAGES:
         path='/'+p['slug']+'/'
         breadcrumb,bcs=crumbs(path,p['title'].split(' | ')[0],('/features/','Features'))
+        practical=p.get('practical_guide')
+        practical_link=''
+        if practical:
+            if not any(g['slug']==practical['slug'] for g in GUIDES):
+                raise ValueError(f'Invalid practical guide: {p["slug"]}')
+            practical_link=f'<p>{e(practical["copy"])} <a href="/guides/{e(practical["slug"])}/">{e(practical["label"])}</a>.</p>'
         steps='<ol class="how-steps">'+''.join(f'<li><span class="step-number" aria-hidden="true">0{i+1}</span><div><h3>{e(t)}</h3><p>{e(d)}</p></div></li>' for i,(t,d) in enumerate(p['steps']))+'</ol>'
         sections=''.join(f'<section class="prose-block"><h2>{e(title)}</h2>'+''.join(f'<p>{e(t)}</p>' for t in paras)+'</section>' for title,paras in p['sections'])
         ex=p['example']
         example=f'<aside class="example-panel" aria-labelledby="example-heading"><p class="section-kicker">A practical starting point</p><h2 id="example-heading">{e(ex["title"])}</h2><p>{e(ex["text"])}</p><ul>'+''.join(f'<li>{e(x)}</li>' for x in ex['items'])+'</ul></aside>'
         limits='<aside class="expectations"><h2>Good to know</h2><ul>'+''.join(f'<li>{e(t)}</li>' for t in p['limitations'])+'</ul></aside>'
         body=f'''<main id="main"><header class="landing-hero section-shell">{breadcrumb}<div class="landing-grid"><div class="landing-copy"><p class="section-kicker">{e(p['kicker'])}</p><h1>{e(p['h1'])}</h1><p class="page-lede">{e(p['lede'])}</p><div class="landing-actions">{button('feature-hero',campaign=p['slug'])}<a class="text-link" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a></div><p class="small-note">ReadyKin · formerly Before Leaving</p></div><figure class="landing-visual">{image(p['image'],p['alt'],eager=True)}<figcaption>ReadyKin app preview. Screens and options may vary by version.</figcaption></figure></div></header>
-<section class="section-shell answer-section"><div class="answer-box"><h2>What can you do with ReadyKin?</h2><p>{e(p['intro'])}</p></div></section>
+<section class="section-shell answer-section"><div class="answer-box"><h2>What can you do with ReadyKin?</h2><p>{e(p['intro'])}</p>{practical_link}</div></section>
 <section class="section-shell article-layout"><div class="article-column"><section id="how-it-works" class="prose-block"><p class="section-kicker">From idea to action</p><h2>Make it part of your routine.</h2>{steps}</section>{sections}{limits}</div>{example}</section>
 <section class="section-shell landing-faq"><h2>Your questions, answered.</h2>{faq_html(p['faqs'])}</section>
 <section class="section-shell topic-section"><p class="section-kicker">Keep preparing</p><h2>There is a little more to explore.</h2>{page_cards(p['related'])}</section>{closing(p['slug'])}</main>'''
