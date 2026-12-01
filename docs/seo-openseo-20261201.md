@@ -1,0 +1,3 @@
+# OpenSEO improvement round — 2026-12-01
+
+Observed US-English search estimates: travel packing list 9,900/month (KD 9), camping packing checklist 6,600 (KD 9), ski trip packing list 1,000 (KD 0), packing list app 260 (KD 13). These are estimates, not measured traffic or expected rankings. Added bilingual practical examples and contextual links to the seasonal guide templates and their generated outputs; updated SHA-256 metadata. Preserve the existing site generator and deployment workflows. The initial crawl did not return these seasonal URLs, so verify their live availability and indexing after publishing. Search Console is not connected; AI visibility has not been measured. No backlinks purchased or outreach sent.
