@@ -13,7 +13,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def fetch(base: str,path: str,cache_bust: str | None = None):
     suffix=('?readykin_check='+cache_bust) if cache_bust else ''
-    req=Request(base+path+suffix,headers={'User-Agent':'ReadyKin-DeploymentCheck/1.0'})
+    req=Request(base+path+suffix,headers={'User-Agent':'ReadyKin-DeploymentCheck/1.0','Accept-Encoding':'identity','Cache-Control':'no-cache'})
     try:
         with urlopen(req,timeout=15) as r:
             return r.status,{k.lower():v for k,v in r.headers.items()},r.read(8*1024*1024),r.geturl()
@@ -44,8 +44,18 @@ def main():
             record(path+' html','text/html' in headers.get('content-type',''))
             if p['indexable']:
                 record(path+' canonical',f'href="{manifest["site_url"]+path}"' in text)
-                record(path+' current generated HTML',hashlib.sha256(body).hexdigest()==p['sha256'],'Exact file hash check; host HTML rewriting may need manual review.')
+                actual = hashlib.sha256(body).hexdigest()
+                detail = (f'expected={p["sha256"]}; actual={actual}; '
+                          + '; '.join(f'{key}={headers.get(key,"(absent)")}' for key in
+                                      ('cf-cache-status','age','etag','cache-control','content-encoding')))
+                record(path+' current generated HTML',actual==p['sha256'],detail)
             else:record(path+' noindex','name="robots" content="noindex' in text)
+        for source, filename in manifest.get('asset_versions', {}).items():
+            status,headers,body,final=fetch(base,'/'+filename,args.cache_bust)
+            expected=hashlib.sha256((ROOT/source).read_bytes()).hexdigest()
+            actual=hashlib.sha256(body).hexdigest()
+            record(filename+' current asset',status==200 and actual==expected,
+                   f'HTTP {status}; expected={expected}; actual={actual}; cache={headers.get("cf-cache-status","(absent)")}')
         for path in ['/robots.txt','/sitemap.xml','/'+manifest['indexnow_key_file'],'/images/social/readykin-social.jpg']:
             status,headers,body,final=fetch(base,path,args.cache_bust)
             record(path+' status',status==200,f'HTTP {status}')

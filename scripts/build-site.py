@@ -29,6 +29,23 @@ BASE = CONFIG['site_url'].rstrip('/')
 INDEX: dict[str, dict] = {}
 BY_SLUG = {p['slug']: p for p in PAGES}
 
+# Use immutable, content-addressed paths, not cache-busting query strings.
+ASSET_NAMES = ('readykin.css', 'discovery.css', 'readykin.js', 'discovery.js')
+ASSET_FILES = {}
+
+def version_assets() -> None:
+    for name in ASSET_NAMES:
+        source = ROOT / name
+        data = source.read_bytes()
+        digest = hashlib.sha256(data).hexdigest()[:16]
+        versioned = f'{source.stem}.{digest}{source.suffix}'
+        target = ROOT / versioned
+        if target.exists() and target.read_bytes() != data:
+            raise ValueError(f'Asset fingerprint collision: {versioned}')
+        if not target.exists():
+            target.write_bytes(data)
+        ASSET_FILES[name] = versioned
+
 
 def e(value: object) -> str:
     return escape(str(value), quote=True)
@@ -132,6 +149,7 @@ def head(path: str, title: str, description: str, breadcrumb: list[dict] | None 
         for key,name in [('google_verification_meta','google-site-verification'),('bing_verification_meta','msvalidate.01')]:
             if CONFIG.get(key):verify += f'<meta name="{name}" content="{e(CONFIG[key])}">\n'
     social = BASE+'/images/social/readykin-social.jpg'
+    hero_style = ('<style id="readykin-hero-critical">\n' + (TEMPLATES/'hero-critical.css').read_text(encoding='utf-8') + '</style>\n') if homepage else ''
     return f'''<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
@@ -159,11 +177,11 @@ def head(path: str, title: str, description: str, breadcrumb: list[dict] | None 
 <meta name="twitter:description" content="{e(description)}">
 <meta name="twitter:image" content="{social}">
 <meta name="twitter:image:alt" content="ReadyKin — reminders, packing lists and shared trips">
-{verify}<link rel="stylesheet" href="/readykin.css">
-<link rel="stylesheet" href="/discovery.css">
-<script type="application/ld+json">{json_script({'@context':'https://schema.org','@graph':graph})}</script>
-<script src="/readykin.js" defer></script>
-<script src="/discovery.js" defer></script>'''
+{verify}<link rel="stylesheet" href="/{ASSET_FILES['readykin.css']}">
+<link rel="stylesheet" href="/{ASSET_FILES['discovery.css']}">
+{hero_style}<script type="application/ld+json">{json_script({'@context':'https://schema.org','@graph':graph})}</script>
+<script src="/{ASSET_FILES['readykin.js']}" defer></script>
+<script src="/{ASSET_FILES['discovery.js']}" defer></script>'''
 
 
 def save_page(path: str, title: str, description: str, body: str, *, breadcrumb=None, extra=None, page_type='WebPage', homepage=False, noindex=False) -> None:
@@ -427,7 +445,7 @@ Sitemap: {BASE}/sitemap.xml
         if not re.fullmatch(r'google[a-f0-9]+\.html',filename):raise ValueError('Unexpected Google verification filename')
         (ROOT/filename).write_text('google-site-verification: '+filename,encoding='utf-8')
     (ROOT/'CNAME').write_text(urlsplit(BASE).hostname+'\n',encoding='utf-8')
-    manifest={'site_url':BASE,'pages':INDEX,'indexnow_key_file':key+'.txt','verification_file':filename,'changed_urls':changed}
+    manifest={'site_url':BASE,'pages':INDEX,'indexnow_key_file':key+'.txt','verification_file':filename,'asset_versions':ASSET_FILES,'changed_urls':changed}
     (DATA/'build-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
     print(f'Built {len(INDEX)} HTML pages ({sum(x["indexable"] for x in INDEX.values())} indexable), sitemap, robots.txt and verification files.')
     print(f'{len(changed)} indexable page(s) changed. No URLs have been submitted and nothing has been deployed.')
@@ -439,6 +457,7 @@ def main() -> None:
     args=ap.parse_args();date.fromisoformat(args.date)
     if not BASE.startswith('https://') or urlsplit(BASE).path:
         raise ValueError('site_url must be an HTTPS origin, without a path')
+    version_assets()
     build_home();build_landing_pages();build_hubs();build_guides();build_faq();build_about_press();build_changelog_legal();build_utility_pages();build_ai_assistants();build_site_map();build_crawler_files(args.date)
 
 if __name__ == '__main__':

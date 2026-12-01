@@ -80,3 +80,7 @@ Support: support@beforeleaving.app
 ## GitHub Actions minute budget
 
 Website validation is local-only during development. Pushes and pull requests do not launch the custom Pages workflow. To publish deliberately, first build and run the local checks above, then manually dispatch **Publish ReadyKin manually** on the default branch with `ENABLE_PAGES_DEPLOY=true`, or upload only `dist/` to the approved static host. Manual hosted publishing can still consume Actions minutes. The deployment workflow retains lightweight build/staging/asset validation; browser tests are not run by the hosted workflow. Existing site hosting and domain settings are unchanged.
+
+## Cache-safe website releases
+
+`build-site.py` fingerprints the four shared CSS and JavaScript files and writes immutable, content-addressed filenames referenced by every generated content page. `stage-site.py` publishes the matching versions; original filenames remain for older cached HTML and utility pages. Do not edit generated copies by hand: change the source CSS/JS and rebuild. The homepage's first-paint layout is embedded from `site-src/templates/hero-critical.css`, so older cached CSS cannot stack or obscure the two full screenshots. The production checker verifies both HTML and the current asset bytes and reports cache headers on a mismatch. Manual publishing and protected app association files are unchanged.

@@ -18,6 +18,7 @@ def main():
         'favicon.ico','favicon.png','apple-touch-icon.png','CNAME','.nojekyll',
         'robots.txt','sitemap.xml','app-ads.txt','.well-known/apple-app-site-association',
         manifest['indexnow_key_file']]
+    public.extend(manifest.get('asset_versions', {}).values())
     if manifest.get('verification_file'):public.append(manifest['verification_file'])
     public.extend(str(p.relative_to(ROOT)) for p in (ROOT/'images').rglob('*') if p.is_file())
     for name in public:
