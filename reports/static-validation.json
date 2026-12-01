@@ -1,8 +1,8 @@
 {
   "status": "passed",
-  "checks": 2060,
-  "html_pages": 23,
-  "indexable_pages": 21,
+  "checks": 2438,
+  "html_pages": 28,
+  "indexable_pages": 26,
   "errors": [],
   "warnings": [],
   "scope": "Local static checks only; does not assert indexing, rich-result eligibility, ranking, production availability, legal compliance or app feature verification."

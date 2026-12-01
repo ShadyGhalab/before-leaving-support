@@ -1,54 +1,54 @@
 {
   "/": {
-    "sha256": "9ce43cc53ba74f555ad9e2b193ae53851fac9158b662e09d276b8b096038c846",
+    "sha256": "0b88b777f3024a429efbbde655a62c596e6640c1a4141f97a36a3a5d7276d646",
     "lastmod": "2026-12-01"
   },
   "/packing-list-app/": {
-    "sha256": "207dd9eb3ded3b6b368a9c68f22f49f50936f04ceaa8ef300869ca688c243a48",
+    "sha256": "a03f5254a81ae7414d0312d47ba4de7fbf1b363f007bb454e2032abebdc22602",
     "lastmod": "2026-12-01"
   },
   "/location-reminders/": {
-    "sha256": "e7777400722a981331d5a8933aac54a208774bdc724acfdbb4d30b1c7cd77cf1",
+    "sha256": "d6f55b2848c25840967d627daafac51392be2f7ad95b6cbaa8b9da7ab8cb40c7",
     "lastmod": "2026-12-01"
   },
   "/family-packing-list/": {
-    "sha256": "c81768609c71a575302a4423716cb48e7d71029741a24d59f7218ee5783db894",
+    "sha256": "6c3020edc34dd6046d100c3b6c0aa21a5240a3467016e1ab50e5dc54d14ee7ab",
     "lastmod": "2026-12-01"
   },
   "/ai-packing-list/": {
-    "sha256": "1ae76cc8809aaf30ffd51e0e4544038f5c8f409617d3e19d24c10c912a255035",
+    "sha256": "58dabe58c7ac4633dc4a8ce9eef5993ce339cb7925f4adbb518a64bb9484669e",
     "lastmod": "2026-12-01"
   },
   "/weather-packing-list/": {
-    "sha256": "15393be3f51466b44d94b952267eadd4429b68560a0e2ef85d4fa50f21749875",
+    "sha256": "534cffb392c6c91e114ccbb02107f631c2816baea679855db3d1c1dfe91618e9",
     "lastmod": "2026-12-01"
   },
   "/before-leaving-checklist/": {
-    "sha256": "cab09926e1f312a68e2fb19b2137a5f3113a7e6fc1fb316cb313e0801addc88d",
+    "sha256": "3952884397eac3696b520dcafcebd80a89f322ab72bec2d399201933fbc1a310",
     "lastmod": "2026-12-01"
   },
   "/shared-travel-checklist/": {
-    "sha256": "daa782f380bc5f241803a5034e18d82a2bf2c7ac35ce7b475db36eb3dae5f849",
+    "sha256": "e75dd52dcce83c7edbf0d3da5a89753726e5361c0779c23421c41bb8b4fc361f",
     "lastmod": "2026-12-01"
   },
   "/apple-watch-reminders/": {
-    "sha256": "7184bd3de7c606f4873cedb81fb4f3bbd06c4dc9d8c35f802b2399aff63a11c9",
+    "sha256": "904e3255cec823d098965a73a577daac1ba3536ac3777f8bd1c959b101f85d33",
     "lastmod": "2026-12-01"
   },
   "/features/": {
-    "sha256": "00bb9003f09eaf1afc4abc67f7b307f6ea58d6d787011553f620912d344649b5",
+    "sha256": "5526b1c046a3d682f97aeb53d90bf833614370519a2e07c765e9d54d8f9bab27",
     "lastmod": "2026-12-01"
   },
   "/guides/": {
-    "sha256": "b00ce6c6c89ea8032f85a8cdb8a3170b09b53895353d5d6316146d3393e94e3f",
+    "sha256": "65e29c5fb7a233df7991b2d2db64a9f46594f86e39a7cf5e701e419a7dab1509",
     "lastmod": "2026-12-01"
   },
   "/guides/weekend-trip-packing-checklist/": {
-    "sha256": "5286cc018a20c50534c28014736892cf2d2cb1c08e38f5f69106e6ffedbf4d6f",
+    "sha256": "1d3ac0ad36410095b1d72548380fe299c32fb841828071ff30a1edbeb09c02de",
     "lastmod": "2026-12-01"
   },
   "/guides/leaving-home-checklist/": {
-    "sha256": "26d3ad8a0fee9eb6bf0e1c1a73954d2b170f8e82d9e9e362dfef94dfa2b26aab",
+    "sha256": "50a4f9d8e22e93b853ef508b04e043af1c5ecf50d7e4d3221177ec56d9e6e2ce",
     "lastmod": "2026-12-01"
   },
   "/guides/camping-packing-checklist/": {
@@ -68,27 +68,31 @@
     "lastmod": "2026-12-01"
   },
   "/faq.html": {
-    "sha256": "e530b2595fe92010a58ee7fabb740ce78460defc6c4e5347ab176b67c2160eec",
+    "sha256": "32512530d941c1d4b3545986528c05a86ff0d81ccaf9de7c48ae77291de92b4e",
     "lastmod": "2026-12-01"
   },
   "/about/": {
-    "sha256": "9d79aef182f03ac21ba22ce79c0f06a13b8a8d45103276094751ea6d0457d9a4",
+    "sha256": "c790f60e7837e55ae328c5acdbbdc34dad47f6516c4f94d51060f15fe266bba2",
     "lastmod": "2026-12-01"
   },
   "/press.html": {
-    "sha256": "c7aef8ddbb0389bf8b43b5611dbd568116f8f66f6f2fbb4e2515104f75e2e54d",
+    "sha256": "d176858ab2a23d7c7934183048635c172ff2d3ffa3a5666d6cc80c67f1037832",
     "lastmod": "2026-12-01"
   },
   "/changelog.html": {
-    "sha256": "e67680f615eb0387708b01c047cda2612897e7adc1cc75c04101d03a098b2d3e",
+    "sha256": "75e1a19e9ace85f3a03308245db6266883dc67e6d6fb7ef950a82a090b2104f2",
     "lastmod": "2026-12-01"
   },
   "/privacy.html": {
-    "sha256": "015f609480305a633037d1d70d63d30c639aecb3bb777515291cb9df3be3545e",
+    "sha256": "9a3cb19dde7ed976e9c4992c8728d750a3a35c4f109bac65bf06821a2df5cd03",
     "lastmod": "2026-12-01"
   },
   "/terms.html": {
-    "sha256": "74e2c061b64035a20ce234e7c52b6b41a3487652a23c3a9d1264e71bc9e2d871",
+    "sha256": "c75e5b636db170189ba8ac69678e18955e14e54ac6155a40510623c64a66f5c2",
+    "lastmod": "2026-12-01"
+  },
+  "/delete-account.html": {
+    "sha256": "72d9251bdfd38c1299c566b908b4ddb50a6728cffaf7d21d4a25b0ddf454d509",
     "lastmod": "2026-12-01"
   },
   "/join.html": {
@@ -100,11 +104,11 @@
     "lastmod": "2026-11-13"
   },
   "/ai-assistants/": {
-    "sha256": "a2c7d307eaf6c488898361c4c348342bfba79c7b15b35c3ba51cc49845de52b0",
+    "sha256": "525e4415418638d0c781c5866054e6132927802f3def232d13e70e236d2a12ac",
     "lastmod": "2026-12-01"
   },
   "/site-map/": {
-    "sha256": "e824f2a35c8c5824dc12637c88fe3d47956856bed88be0cf26a9ebe9b3ffbbb5",
+    "sha256": "c0d931245999092f204a956bf4b872012d1b9ddbd41207dc804e58bd2fa08813",
     "lastmod": "2026-12-01"
   }
 }
