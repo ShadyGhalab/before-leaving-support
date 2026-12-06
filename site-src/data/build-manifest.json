@@ -81,7 +81,7 @@
     },
     "/guides/camping-packing-checklist/": {
       "file": "guides/camping-packing-checklist/index.html",
-      "title": "Camping Packing Checklist – Plan and Print | ReadyKin",
+      "title": "Camping Packing Checklist \u2013 Plan and Print | ReadyKin",
       "indexable": true,
       "sha256": "6332f0f78b31fea8d31db24f1cad2a0b5e70d900f4baa11edf3b742c8712f9ed",
       "language": "en",
@@ -105,7 +105,7 @@
     },
     "/guides/ski-trip-packing-checklist/": {
       "file": "guides/ski-trip-packing-checklist/index.html",
-      "title": "Ski Trip Packing Checklist – Plan and Print | ReadyKin",
+      "title": "Ski Trip Packing Checklist \u2013 Plan and Print | ReadyKin",
       "indexable": true,
       "sha256": "59cb551160b99eacad3b34d2e746f33138d13b2eb21b012dfead826a253d99a7",
       "language": "en",
@@ -155,7 +155,7 @@
       "file": "privacy.html",
       "title": "Privacy Policy | ReadyKin",
       "indexable": true,
-      "sha256": "9a3cb19dde7ed976e9c4992c8728d750a3a35c4f109bac65bf06821a2df5cd03"
+      "sha256": "247524d2ff958fd3edb0df96bc1b7c34136a2ca1a6cc5afaf9e7eef2246ce174"
     },
     "/terms.html": {
       "file": "terms.html",
@@ -203,27 +203,6 @@
     "discovery.js": "discovery.d0d5d79da8718a41.js"
   },
   "changed_urls": [
-    "https://beforeleaving.app/",
-    "https://beforeleaving.app/packing-list-app/",
-    "https://beforeleaving.app/location-reminders/",
-    "https://beforeleaving.app/family-packing-list/",
-    "https://beforeleaving.app/ai-packing-list/",
-    "https://beforeleaving.app/weather-packing-list/",
-    "https://beforeleaving.app/before-leaving-checklist/",
-    "https://beforeleaving.app/shared-travel-checklist/",
-    "https://beforeleaving.app/apple-watch-reminders/",
-    "https://beforeleaving.app/features/",
-    "https://beforeleaving.app/guides/",
-    "https://beforeleaving.app/guides/weekend-trip-packing-checklist/",
-    "https://beforeleaving.app/guides/leaving-home-checklist/",
-    "https://beforeleaving.app/faq.html",
-    "https://beforeleaving.app/about/",
-    "https://beforeleaving.app/press.html",
-    "https://beforeleaving.app/changelog.html",
-    "https://beforeleaving.app/privacy.html",
-    "https://beforeleaving.app/terms.html",
-    "https://beforeleaving.app/delete-account.html",
-    "https://beforeleaving.app/ai-assistants/",
-    "https://beforeleaving.app/site-map/"
+    "https://beforeleaving.app/privacy.html"
   ]
 }
