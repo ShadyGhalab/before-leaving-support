@@ -3,7 +3,7 @@
 Checks served resources, not indexing, crawler IP access, native iOS association or ranking.
 """
 from __future__ import annotations
-import argparse,hashlib,json,re,sys
+import argparse,difflib,hashlib,json,re,sys
 from datetime import datetime,timezone
 from pathlib import Path
 from urllib.request import Request,urlopen
@@ -20,6 +20,20 @@ def fetch(base: str,path: str,cache_bust: str | None = None):
     except HTTPError as e:
         return e.code,{k.lower():v for k,v in e.headers.items()},e.read(8*1024*1024),e.geturl()
 
+def built_file(path: str) -> Path:
+    rel=path.lstrip('/')
+    return ROOT/(rel+'index.html' if rel=='' or rel.endswith('/') else rel)
+
+def print_first_difference(path: str, served: bytes, limit: int = 40) -> None:
+    """Show how the served page differs from the built one, so a hash mismatch can be diagnosed."""
+    try:expected=built_file(path).read_text(encoding='utf-8').splitlines()
+    except OSError as e:
+        print(f'Cannot read the built copy of {path}: {e}',file=sys.stderr);return
+    actual=served.decode('utf-8','replace').splitlines()
+    diff=list(difflib.unified_diff(expected,actual,'built'+path,'served'+path,n=1,lineterm=''))
+    print(f'First mismatched page {path}: {len(diff)} diff lines, showing up to {limit}.',file=sys.stderr)
+    for line in diff[:limit]:print(line[:240]+(' …' if len(line)>240 else ''),file=sys.stderr)
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--production',action='store_true')
@@ -35,6 +49,7 @@ def main():
     if args.cache_bust and (not args.production or not re.fullmatch(r'[A-Za-z0-9._-]{1,80}',args.cache_bust)):
         raise SystemExit('--cache-bust requires --production and a short deployment identifier.')
     checks=[]
+    shown_difference=False
     def record(name,passed,detail=''):
         checks.append({'check':name,'passed':bool(passed),'detail':detail})
     try:
@@ -49,6 +64,8 @@ def main():
                           + '; '.join(f'{key}={headers.get(key,"(absent)")}' for key in
                                       ('cf-cache-status','age','etag','cache-control','content-encoding')))
                 record(path+' current generated HTML',actual==p['sha256'],detail)
+                if actual!=p['sha256'] and not shown_difference:
+                    print_first_difference(path,body);shown_difference=True
             else:record(path+' noindex','name="robots" content="noindex' in text)
         for source, filename in manifest.get('asset_versions', {}).items():
             status,headers,body,final=fetch(base,'/'+filename,args.cache_bust)
