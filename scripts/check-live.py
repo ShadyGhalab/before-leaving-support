@@ -20,6 +20,13 @@ def fetch(base: str,path: str,cache_bust: str | None = None):
     except HTTPError as e:
         return e.code,{k.lower():v for k,v in e.headers.items()},e.read(8*1024*1024),e.geturl()
 
+# Cloudflare Web Analytics adds its beacon script to some responses (it did for GitHub's
+# runners but not for every visitor). It isn't part of the build, so drop only that tag.
+CLOUDFLARE_BEACON=re.compile(rb'<script\b[^>]*\bsrc="https://static\.cloudflareinsights\.com/beacon\.min\.js[^"]*"[^>]*>\s*</script>\n?')
+
+def without_cloudflare_beacon(body: bytes) -> bytes:
+    return CLOUDFLARE_BEACON.sub(b'',body)
+
 def built_file(path: str) -> Path:
     rel=path.lstrip('/')
     return ROOT/(rel+'index.html' if rel=='' or rel.endswith('/') else rel)
@@ -59,13 +66,14 @@ def main():
             record(path+' html','text/html' in headers.get('content-type',''))
             if p['indexable']:
                 record(path+' canonical',f'href="{manifest["site_url"]+path}"' in text)
-                actual = hashlib.sha256(body).hexdigest()
+                page=without_cloudflare_beacon(body)
+                actual = hashlib.sha256(page).hexdigest()
                 detail = (f'expected={p["sha256"]}; actual={actual}; '
                           + '; '.join(f'{key}={headers.get(key,"(absent)")}' for key in
                                       ('cf-cache-status','age','etag','cache-control','content-encoding')))
                 record(path+' current generated HTML',actual==p['sha256'],detail)
                 if actual!=p['sha256'] and not shown_difference:
-                    print_first_difference(path,body);shown_difference=True
+                    print_first_difference(path,page);shown_difference=True
             else:record(path+' noindex','name="robots" content="noindex' in text)
         for source, filename in manifest.get('asset_versions', {}).items():
             status,headers,body,final=fetch(base,'/'+filename,args.cache_bust)
