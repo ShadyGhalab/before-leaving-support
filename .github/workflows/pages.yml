@@ -85,12 +85,14 @@ jobs:
         run: python scripts/build-site.py --date "$CONTENT_DATE"
       - name: Check public deployment
         run: |
-          # GitHub Pages and the custom-domain CDN can take a moment to expose the new artifact.
-          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+          # GitHub Pages lets its CDN serve each page for up to 10 minutes (max-age=600),
+          # and its cache ignores query strings, so --cache-bust can't skip it.
+          # Retry for about 12 minutes so the old cached pages have expired.
+          for attempt in $(seq 1 36); do
             if python scripts/check-live.py --production --cache-bust "$GITHUB_SHA-$attempt"; then
               exit 0
             fi
-            if [ "$attempt" -lt 12 ]; then sleep 10; fi
+            if [ "$attempt" -lt 36 ]; then sleep 20; fi
           done
           exit 1
       - name: Notify IndexNow (separate owner opt-in)
