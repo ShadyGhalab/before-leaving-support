@@ -102,6 +102,9 @@
 <li><strong>Voice Notes:</strong> Audio recordings you create for reminders (stored locally)</li>
 <li><strong>Assistant Conversations:</strong> Messages you send to the AI assistant and its replies (stored locally)</li>
 <li><strong>Connected Google Accounts:</strong> If you connect Google Calendar or Google Tasks, or sign in with Google, the data described under "Google Calendar and Google Tasks" and "Sign in with Google" below</li>
+<li><strong>Shared Trips:</strong> If you share a trip, the trip details described under "Shared Trips" below</li>
+<li><strong>Photo Searches:</strong> The words used to find a cover photo for a trip or group, as described under "Pexels" below</li>
+<li><strong>AI Connections:</strong> If you connect ReadyKin to ChatGPT, Claude or another AI assistant, the data described under "AI Connections" below</li>
 </ul>
 <h3>Automatically Collected Information</h3>
 <ul>
@@ -118,7 +121,7 @@
 <li><strong>App Improvement:</strong> To analyze usage patterns and improve the app experience</li>
 <li><strong>Bug Fixes:</strong> To identify and fix technical issues</li>
 <li><strong>Customer Support:</strong> To respond to your inquiries and provide assistance</li>
-<li><strong>Group Features:</strong> To enable sharing reminders with family and friends when you choose to use these features</li>
+<li><strong>Group and Trip Sharing:</strong> To enable sharing reminders and trips with family and friends when you choose to use these features</li>
 </ul>
 <h3>Smart and Natural Language Features</h3>
 <p>When you use natural language or "smart" input to create reminders (e.g. typing or speaking phrases like "remind me to bring my laptop to work tomorrow at 9am"), that text is processed <strong>on your device</strong> using Apple's built-in frameworks (such as the Natural Language framework and, where supported, Apple Intelligence's on-device model). On iOS 27 and later, some AI features can also use Apple's Private Cloud Compute, but <strong>only if you allow it</strong>, as described under "AI Assistant" below. <strong>Your text is never sent to AI providers other than Apple.</strong></p>
@@ -132,6 +135,9 @@
 <li>Travel lists and packing information</li>
 <li>Voice notes and photos</li>
 </ul>
+<p><strong>iCloud:</strong> On iPhone, iPad and Mac, if you use iCloud, ReadyKin also keeps your reminders, trips and packing lists, routines, pet and plant care, bills and the other records you create in your private iCloud database, so they stay in step across your Apple devices. This includes trips you haven't shared. Apple stores this data, and we can't read it. To stop it, turn off iCloud for ReadyKin in your device's iCloud settings.</p>
+<h3>Shared Trips</h3>
+<p>Trips stay on your device, and in your private iCloud if you use it, unless you share them. When you share a trip, or join one, its details are stored on our servers (Firebase) so that everyone on the trip can see and change them: the trip's name, kind, destination and dates, flight and hotel details, notes and cover photo, its packing list with each item's notes and who packed it, its shopping list, comments on items, and the photos and travel documents added to it. Everyone on the trip sees these details and each member's ReadyKin profile name. When the owner stops sharing the trip or deletes it, it's removed from our servers. A trip you create through an AI assistant is stored on our servers too (see "AI Connections" below), and on Android your own trips are as well, as described under "Cloud Services" below.</p>
 <h3>AI Assistant</h3>
 <p>The AI assistant uses Apple Intelligence. Your requests are processed by Apple's on-device model, so they stay on your device.</p>
 <p>On iOS 27 and later, the assistant can also use Apple's Private Cloud Compute for requests the on-device model can't handle. It only does this if you choose it in the notice the assistant shows before your first message. If you choose to keep processing on your device, or haven't answered yet, nothing is sent to Private Cloud Compute. You can change this choice in the assistant's menu at any time. AI suggestions elsewhere in ReadyKin follow the same choice.</p>
@@ -140,6 +146,13 @@
 <p>When you import a travel document, ReadyKin may ask to use Private Cloud Compute to read an image you pick. It asks each time, and you can keep it on your device instead.</p>
 <h3>AI Assistant on Android</h3>
 <p>On Android, the assistant uses Google's Gemini through our server. Your message and the app data needed to answer it are sent to Gemini to write a reply. We use Google's paid Gemini API, under which Google says it doesn't use the content to improve its products. Our server doesn't store your messages. It counts how many you send each month, to apply the monthly allowance.</p>
+<h3>AI Connections (ChatGPT, Claude and other assistants)</h3>
+<p>You can connect your ReadyKin account to an AI assistant that supports MCP connections, such as ChatGPT or Claude, as described on our <a href="/ai-assistants/">AI connections</a> page. This is optional. It only happens if you set it up, sign in on ReadyKin's own page, and approve what the assistant may see and change.</p>
+<p><strong>What the assistant can see:</strong> your ReadyKin profile name, and the trips stored in your ReadyKin account: the trips you share or have joined and, on Android, your own trips. For each trip it can see the name, destination and dates, whether you own it, and its packing items and whether each is packed. It can't see trips kept only on your device and in your iCloud, or your reminders, notes, photos, documents, contacts or payment details.</p>
+<p><strong>What it can change:</strong> When you ask it to, it can create a trip or add packing items, after you review and approve the exact changes, and mark items packed or unpacked. Changes to a shared trip are visible to the people on it.</p>
+<p><strong>The AI provider:</strong> What ReadyKin sends the assistant becomes part of your conversation with it, and the company that runs the assistant (for example OpenAI for ChatGPT or Anthropic for Claude) handles it under its own privacy policy. ReadyKin receives only the requests the assistant makes to it, not the rest of your conversation.</p>
+<p><strong>What we keep:</strong> On our servers (Firebase), we keep a record of each connection and its sign-in tokens, which end after 30 days without use and after a year at most. Changes waiting for your approval, including the proposed items, expire after 20 minutes. A change you save is kept for 90 days with a record of the save, so that a repeated request can't apply it twice. We also keep counters for a few minutes to limit how often the connection is used. Expired records are deleted automatically, usually within a day. Our logs record which action ran and whether it worked, not your trips or items. Our server's request logs, which include your IP address, are deleted after 30 days.</p>
+<p><strong>Disconnecting:</strong> Remove ReadyKin in the assistant's settings, and revoke the connection at <a href="https://mcp.beforeleaving.app/connections" target="_blank" rel="noopener">mcp.beforeleaving.app/connections</a>. Trips and items saved through the assistant stay in ReadyKin until you delete them. Deleting your ReadyKin account removes your connections and these records.</p>
 <h3>Smart Home (Apple Home)</h3>
 <p>If you connect Apple Home, a ReadyKin Pro feature on Apple devices, ReadyKin uses Apple's HomeKit framework to read the state of the locks, lights, plugs, garage doors, door and window sensors and alarm you choose. When you ask it to, it locks, closes or switches them off, or runs one of your scenes. It never unlocks, opens or disarms anything, and it only reads your home while the app is open.</p>
 <p>Your home's data is processed on your device and is never sent to us or anyone else. ReadyKin saves only your choices on your device (which home, which devices to check, and which Safety items they tick), never what your devices report. Home data is never used for advertising, marketing or data mining. Our analytics record only that Smart Home was opened, connected or disconnected, and whether Secure All worked, never the names, kinds, states or number of your devices. You can disconnect in ReadyKin, or turn off its access in your device's privacy settings (on iPhone, Settings &gt; Privacy &amp; Security &gt; HomeKit).</p>
@@ -167,8 +180,9 @@
 <li><strong>Firebase Analytics:</strong> For usage analytics to improve the app (see "Google signals" in Section 4)</li>
 <li><strong>Firebase Crashlytics:</strong> For crash reporting and stability monitoring</li>
 <li><strong>Firebase Cloud Messaging:</strong> For delivering push notifications</li>
-<li><strong>Firebase Firestore:</strong> For group sharing features (optional, only when you use groups)</li>
-<li><strong>Firebase Firestore (Android):</strong> To back up and sync your Spaces and reminders across your Android devices when you're signed in</li>
+<li><strong>Firebase Firestore:</strong> For Groups and shared trips (optional, only when you use them), and for AI connections (see "AI Connections" above)</li>
+<li><strong>Firebase Storage:</strong> For your profile photo and the photos and documents you add to a group or a shared trip</li>
+<li><strong>Firebase Firestore (Android):</strong> To back up and sync your Spaces, reminders and trips across your Android devices when you're signed in</li>
 </ul>
 <h3>Security Measures</h3>
 <p>We implement appropriate technical and organizational measures to protect your data, including:</p>
@@ -190,12 +204,14 @@
 <p>Weather-based suggestions use Apple Weather. On iPhone, ReadyKin asks Apple's WeatherKit for the forecast where you are. On Android, the app sends your location to our server rounded to about 1 km, and our server asks Apple Weather for the forecast. We keep the forecast for a rounded area for up to 30 minutes so that nearby requests can share it. It isn't linked to your account. Apple's privacy policy: <a href="https://www.apple.com/legal/privacy/" rel="noopener" target="_blank">apple.com/legal/privacy</a></p>
 <h3>Google Routes API (Android)</h3>
 <p>On Android, Traffic Alerts use Google's Routes API to estimate your drive. When ReadyKin checks the traffic for a reminder, the app sends your starting point, rounded to about 100 m, and the reminder's destination to our server, which asks Google for the drive time. We don't store the route. We only count how many checks you make each day, to limit use. On iPhone, traffic comes from Apple Maps. Google's privacy policy: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">policies.google.com/privacy</a></p>
+<h3>Pexels (cover photos)</h3>
+<p>When you choose a cover photo for a trip or a group, ReadyKin can show free photos from Pexels. You need to be signed in to browse them. As soon as you open the photo picker, it searches for the trip's destination (or the kind of trip, when there's no destination yet) or for the group's name or description, and then for any words you type. ReadyKin sends the search words to our server, which asks Pexels for matching photos. Our server sends Pexels only the search words and your language, not who you are. Your device then loads the photos from Pexels, so Pexels sees your device's IP address. Our server keeps the results of a search for up to 24 hours, without your account, so that the same search doesn't have to go to Pexels again, and counts your searches for an hour to limit use. If Pexels returns an error, the search words are written to our server's error log, which is deleted after 30 days. Pexels' privacy policy: <a href="https://www.pexels.com/privacy-policy/" rel="noopener" target="_blank">pexels.com/privacy-policy</a></p>
 <h3>AI and Natural Language</h3>
-<p>On iPhone, iPad and Mac, the assistant and smart features in ReadyKin use only Apple's frameworks and Apple Intelligence. They run on your device, or on Apple's Private Cloud Compute only if you allow it (see "AI Assistant" above). Your data isn't sent to or shared with other AI providers. On Android, the assistant uses Google's Gemini, as described in "AI Assistant on Android".</p>
+<p>On iPhone, iPad and Mac, the assistant and smart features in ReadyKin use only Apple's frameworks and Apple Intelligence. They run on your device, or on Apple's Private Cloud Compute only if you allow it (see "AI Assistant" above). ReadyKin doesn't send your data to other AI providers, unless you connect an AI assistant to your ReadyKin account yourself (see "AI Connections" in Section 3). On Android, the assistant uses Google's Gemini, as described in "AI Assistant on Android".</p>
 <h2>5. Data Sharing and Disclosure</h2>
 <p>We do not sell, trade, or rent your personal information to third parties. We may share information only in the following circumstances:</p>
 <ul>
-<li><strong>With Your Consent:</strong> When you explicitly choose to share data (e.g., joining groups)</li>
+<li><strong>With Your Consent:</strong> When you explicitly choose to share data (e.g., joining groups, sharing a trip, or connecting an AI assistant)</li>
 <li><strong>Service Providers:</strong> With trusted third-party services that help us operate the app (see Section 4)</li>
 <li><strong>Legal Requirements:</strong> When required by law or to protect our rights</li>
 <li><strong>Business Transfers:</strong> In connection with a merger, acquisition, or sale of assets</li>
@@ -207,10 +223,12 @@
 <h3>Deletion</h3>
 <p>You can delete your data at any time:</p>
 <ul>
-<li><strong>Account deletion:</strong> If you have created an account (e.g. for Groups), you can permanently delete your account in the app: go to <strong>Settings → Privacy &amp; Data → Delete account</strong>, or open the <strong>Groups</strong> tab → tap your profile icon → <strong>Delete account</strong>. This permanently removes your account and associated cloud data (profile, group membership, and related data). You can sign up again later if you choose.</li>
+<li><strong>Account deletion:</strong> If you have created an account (e.g. for Groups), you can permanently delete your account in the app: go to <strong>Settings → Privacy &amp; Data → Delete account</strong>, or open the <strong>Groups</strong> tab → tap your profile icon → <strong>Delete account</strong>. This permanently removes your account and associated cloud data (profile, group membership, AI connections, and related data). You can sign up again later if you choose.</li>
 <li>Delete individual reminders, items, or locations within the app</li>
 <li>Delete your assistant conversation with Clear chat in the assistant</li>
 <li><strong>Google Calendar and Google Tasks:</strong> Disconnect them in Settings, and remove ReadyKin's access to your Google Account at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a></li>
+<li><strong>Shared trips:</strong> Stop sharing or delete the trip to remove it from our servers, or leave a trip someone else shared</li>
+<li><strong>AI connections:</strong> Remove ReadyKin in the AI assistant, and revoke the connection at <a href="https://mcp.beforeleaving.app/connections" target="_blank" rel="noopener">mcp.beforeleaving.app/connections</a></li>
 <li><strong>Delete all app data:</strong> In the app, use Settings → Privacy &amp; Data → Delete All Data to remove all locally stored data. You may also uninstall the app.</li>
 <li>For any other deletion requests, contact us at <a href="mailto:support@beforeleaving.app">support@beforeleaving.app</a></li>
 </ul>
@@ -234,6 +252,9 @@
 <li><strong>Analytics Data:</strong> Retained for up to 14 months (Firebase default)</li>
 <li><strong>Crash Reports:</strong> Retained for 90 days</li>
 <li><strong>Group Data:</strong> Retained until you leave the group or request deletion</li>
+<li><strong>Shared Trips:</strong> Kept on our servers until the owner stops sharing the trip or deletes it</li>
+<li><strong>AI Connections:</strong> Connections end after 30 days without use and after a year at most. Changes waiting for approval expire after 20 minutes, and saved changes are kept for 90 days.</li>
+<li><strong>Photo Searches:</strong> Search results are kept for up to 24 hours, without your account. Search words written to our error log are deleted after 30 days.</li>
 </ul>
 <h2>10. California Privacy Rights (CCPA)</h2>
 <p>If you are a California resident, you have additional rights under the California Consumer Privacy Act (CCPA):</p>
@@ -281,6 +302,10 @@
 <li>Identifiers (device ID for analytics)</li>
 <li>Usage Data (app interactions)</li>
 <li>Diagnostics (crash data)</li>
+</ul>
+<h3>Data Not Linked to You</h3>
+<ul>
+<li>Search History (the words used to find trip and group cover photos, for app functionality)</li>
 </ul>
 </div>
 </section></main>
