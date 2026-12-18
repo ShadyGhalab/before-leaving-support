@@ -90,7 +90,7 @@
 <main id="main"><header class="content-hero section-shell"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Privacy Policy</span></li></ol></nav><p class="section-kicker">ReadyKin</p><h1>Privacy Policy</h1><p class="page-lede">Official information for the ReadyKin app.</p></header><section class="legal-content section-shell">
 <div class="container">
 <div class="last-updated">
-<strong>Last Updated:</strong> December 8, 2026
+<strong>Last Updated:</strong> December 18, 2026
             </div>
 <p>ReadyKin ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application.</p>
 <h2>1. Information We Collect</h2>
@@ -98,7 +98,7 @@
 <ul>
 <li><strong>Reminder Data:</strong> Locations, items, and notes you create within the app</li>
 <li><strong>Profile Information:</strong> Name and preferences when using group features</li>
-<li><strong>Photos:</strong> Images you upload for pet/plant profiles (stored locally by default)</li>
+<li><strong>Photos:</strong> Images you add to pet and plant profiles (stored locally by default). A plant photo is sent to Google's Gemini only if you ask ReadyKin to identify the plant, as described under "Plant Photo Identification" below</li>
 <li><strong>Voice Notes:</strong> Audio recordings you create for reminders (stored locally)</li>
 <li><strong>Assistant Conversations:</strong> Messages you send to the AI assistant and its replies (stored locally)</li>
 <li><strong>Connected Google Accounts:</strong> If you connect Google Calendar or Google Tasks, or sign in with Google, the data described under "Google Calendar and Google Tasks" and "Sign in with Google" below</li>
@@ -147,6 +147,9 @@
 <p>When you import a travel document, ReadyKin may ask to use Private Cloud Compute to read an image you pick. It asks each time, and you can keep it on your device instead.</p>
 <h3>AI Assistant on Android</h3>
 <p>On Android, the assistant uses Google's Gemini through our server. Your message and the app data needed to answer it are sent to Gemini to write a reply. We use Google's paid Gemini API, under which Google says it doesn't use the content to improve its products. Our server doesn't store your messages. It counts how many you send each month, to apply the monthly allowance.</p>
+<h3>Plant Photo Identification</h3>
+<p>When you add a plant, you can ask ReadyKin to suggest its name and care type from a photo. This is optional, and you can choose the plant yourself instead. ReadyKin asks before it sends a photo, and sends it only when you tap "Send photo".</p>
+<p>ReadyKin then sends a smaller copy of that photo, without its location or other photo details, through our server to Google's Gemini, which suggests the plant. The plant's other photos, notes and care history aren't sent. Our server doesn't store the photo. It counts how many you send each day, to apply the daily limit. We use Google's paid Gemini API, under which Google says it doesn't use the content to improve its products, though it may keep it for a limited time to detect misuse. Please choose a photo that shows only the plant, without people or personal information.</p>
 <h3>AI Connections (ChatGPT, Claude and other assistants)</h3>
 <p>You can connect your ReadyKin account to an AI assistant that supports MCP connections, such as ChatGPT or Claude, as described on our <a href="/ai-assistants/">AI connections</a> page. This is optional. It only happens if you set it up, sign in on ReadyKin's own page, and approve what the assistant may see and change.</p>
 <p><strong>What the assistant can see:</strong> your ReadyKin profile name, and the trips stored in your ReadyKin account: the trips you share or have joined and, on Android, your own trips. For each trip it can see the name, destination and dates, whether you own it, and its packing items and whether each is packed. It can't see trips kept only on your device and in your iCloud, or your reminders, notes, photos, documents, contacts or payment details.</p>
@@ -214,11 +217,11 @@
 <h3>Pexels (cover photos)</h3>
 <p>When you choose a cover photo for a trip or a group, ReadyKin can show free photos from Pexels. You need to be signed in to browse them. As soon as you open the photo picker, it searches for the trip's destination (or the kind of trip, when there's no destination yet) or for the group's name or description, and then for any words you type. ReadyKin sends the search words to our server, which asks Pexels for matching photos. Our server sends Pexels only the search words and your language, not who you are. Your device then loads the photos from Pexels, so Pexels sees your device's IP address. Our server keeps the results of a search for up to 24 hours, without your account, so that the same search doesn't have to go to Pexels again, and counts your searches for an hour to limit use. If Pexels returns an error, the search words are written to our server's error log, which is deleted after 30 days. Pexels' privacy policy: <a href="https://www.pexels.com/privacy-policy/" rel="noopener" target="_blank">pexels.com/privacy-policy</a></p>
 <h3>AI and Natural Language</h3>
-<p>On iPhone, iPad and Mac, the assistant and smart features in ReadyKin use only Apple's frameworks and Apple Intelligence. They run on your device, or on Apple's Private Cloud Compute only if you allow it (see "AI Assistant" above). ReadyKin doesn't send your data to other AI providers, unless you connect an AI assistant to your ReadyKin account yourself (see "AI Connections" in Section 3). On Android, the assistant uses Google's Gemini, as described in "AI Assistant on Android".</p>
+<p>On iPhone, iPad and Mac, the assistant and smart features in ReadyKin use only Apple's frameworks and Apple Intelligence. They run on your device, or on Apple's Private Cloud Compute only if you allow it (see "AI Assistant" above). ReadyKin doesn't send your data to other AI providers, except when you choose to send a plant photo to Google's Gemini (see "Plant Photo Identification" in Section 3) or connect an AI assistant to your ReadyKin account yourself (see "AI Connections" in Section 3). On Android, the assistant uses Google's Gemini, as described in "AI Assistant on Android". Plant photo identification uses Gemini on every device.</p>
 <h2>5. Data Sharing and Disclosure</h2>
 <p>We do not sell, trade, or rent your personal information to third parties. We may share information only in the following circumstances:</p>
 <ul>
-<li><strong>With Your Consent:</strong> When you explicitly choose to share data (e.g., joining groups, sharing a trip, or connecting an AI assistant)</li>
+<li><strong>With Your Consent:</strong> When you explicitly choose to share data (e.g., joining groups, sharing a trip, sending a plant photo to be identified, or connecting an AI assistant)</li>
 <li><strong>Service Providers:</strong> With trusted third-party services that help us operate the app (see Section 4)</li>
 <li><strong>Legal Requirements:</strong> When required by law or to protect our rights</li>
 <li><strong>Business Transfers:</strong> In connection with a merger, acquisition, or sale of assets</li>
@@ -263,6 +266,7 @@
 <li><strong>Group Data:</strong> Retained until you leave the group or request deletion</li>
 <li><strong>Shared Trips:</strong> Kept on our servers until the owner stops sharing the trip or deletes it</li>
 <li><strong>AI Connections:</strong> Connections end after 30 days without use and after a year at most. Changes waiting for approval expire after 20 minutes, and saved changes are kept for 90 days.</li>
+<li><strong>Plant Photo Identification:</strong> Our server doesn't keep the photo. The photo in your plant's profile stays on your device, and in your private iCloud if you use it, until you delete it.</li>
 <li><strong>Photo Searches:</strong> Search results are kept for up to 24 hours, without your account. Search words written to our error log are deleted after 30 days.</li>
 </ul>
 <h2>10. California Privacy Rights (CCPA)</h2>
