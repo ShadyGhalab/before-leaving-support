@@ -103,6 +103,7 @@
 <li><strong>Assistant Conversations:</strong> Messages you send to the AI assistant and its replies (stored locally)</li>
 <li><strong>Connected Google Accounts:</strong> If you connect Google Calendar or Google Tasks, or sign in with Google, the data described under "Google Calendar and Google Tasks" and "Sign in with Google" below</li>
 <li><strong>Connected Outlook Calendar:</strong> If you connect an Outlook or Microsoft 365 calendar, the data described under "Outlook Calendar" below</li>
+<li><strong>Apple Health:</strong> If you connect it, the workout, water and sleep data described under "Apple Health" below</li>
 <li><strong>Shared Trips:</strong> If you share a trip, the trip details described under "Shared Trips" below</li>
 <li><strong>Photo Searches:</strong> The words used to find a cover photo for a trip or group, as described under "Pexels" below</li>
 <li><strong>AI Connections:</strong> If you connect ReadyKin to ChatGPT, Claude or another AI assistant, the data described under "AI Connections" below</li>
@@ -133,6 +134,7 @@
 <li>Your reminders, locations, and items</li>
 <li>Routines and habits</li>
 <li>Pet and plant care data</li>
+<li>Health &amp; Fitness reminders and logs</li>
 <li>Travel lists and packing information</li>
 <li>Voice notes and photos</li>
 </ul>
@@ -160,6 +162,12 @@
 <h3>Smart Home (Apple Home)</h3>
 <p>If you connect Apple Home, a ReadyKin Pro feature on Apple devices, ReadyKin uses Apple's HomeKit framework to read the state of the locks, lights, plugs, garage doors, door and window sensors and alarm you choose. When you ask it to, it locks, closes or switches them off, or runs one of your scenes. It never unlocks, opens or disarms anything, and it only reads your home while the app is open.</p>
 <p>Your home's data is processed on your device and is never sent to us or anyone else. ReadyKin saves only your choices on your device (which home, which devices to check, and which Safety items they tick), never what your devices report. Home data is never used for advertising, marketing or data mining. Our analytics record only that Smart Home was opened, connected or disconnected, and whether Secure All worked, never the names, kinds, states or number of your devices. You can disconnect in ReadyKin, or turn off its access in your device's privacy settings (on iPhone, Settings &gt; Privacy &amp; Security &gt; HomeKit).</p>
+<h3>Apple Health</h3>
+<p>Connecting Apple Health is optional. On iPhone and iPad, workouts, water and sleep each have their own switch in the Health &amp; Fitness settings, and iOS asks for your permission for each one. ReadyKin only reads from Apple Health. It never adds or changes anything there.</p>
+<p><strong>What ReadyKin reads:</strong> For what you turn on, it reads the last 14 days: when your workouts started and finished, when each drink was saved and how much it was, and when you were asleep or in bed. From these it adds logs to Health &amp; Fitness. Each log says only what it was and when, such as the time a workout finished or the time you fell asleep, not how much you drank or how long you slept. ReadyKin also keeps the IDs of the entries it has already read, so nothing is added twice.</p>
+<p><strong>Where it stays:</strong> These logs are kept on your device. They aren't part of the iCloud sync described above, and they're never sent to our servers or our analytics. They are included in your device's own backups (to iCloud or a computer), and in any backup or Health &amp; Fitness export you make in ReadyKin. If you ask the AI assistant to log something in Health &amp; Fitness, it sees your total for that day, which can include these logs (see "AI Assistant" above).</p>
+<p><strong>How it's used:</strong> Only to show your progress and to time your Health &amp; Fitness reminders. Data from Apple Health is never sold, and never used for advertising, marketing or data mining.</p>
+<p><strong>Stopping and deleting:</strong> Turn off a switch in ReadyKin, or turn off ReadyKin's access in the Health app (tap your profile picture, then Apps), and ReadyKin stops reading that data. Logs it already added stay until you delete them. You can delete a single log from its category in Health &amp; Fitness, or delete them all with Reset All Data in the Health &amp; Fitness settings, which also turns the switches off and resets your Health &amp; Fitness reminders. Delete All Data (Settings → Privacy &amp; Data) removes them too. None of this deletes anything in Apple Health.</p>
 <h3>Google Calendar and Google Tasks</h3>
 <p>Connecting Google Calendar or Google Tasks is optional. You connect them in Settings or in From your calendar, and Google asks you to approve ReadyKin's access first. ReadyKin talks to Google directly from your device.</p>
 <p><strong>Google Calendar:</strong> ReadyKin reads the upcoming events in your primary Google calendar: each event's title, time, location and notes, and whether you declined it. It uses them to list your day in From your calendar, set a reminder before an event when you ask for one, estimate your drive and tell you when it's time to leave, suggest what to bring, and summarize your day on the Home screen. If you turn on Auto-create reminders, it also adds reminders for new timed events. When Calendar Integration is on and ReadyKin can't add events to Apple Calendar, it adds a copy of each timed reminder to your Google Calendar, with the reminder's place, address and items. It updates that copy when the reminder changes and removes it when the reminder is deleted. ReadyKin never changes or deletes events it didn't add.</p>
@@ -236,6 +244,7 @@
 <li><strong>Account deletion:</strong> If you have created an account (e.g. for Groups), you can permanently delete your account in the app: go to <strong>Settings → Privacy &amp; Data → Delete account</strong>, or open the <strong>Groups</strong> tab → tap your profile icon → <strong>Delete account</strong>. This permanently removes your account and associated cloud data (profile, group membership, AI connections, and related data). You can sign up again later if you choose.</li>
 <li>Delete individual reminders, items, or locations within the app</li>
 <li>Delete your assistant conversation with Clear chat in the assistant</li>
+<li><strong>Apple Health:</strong> Delete a log in Health &amp; Fitness, or use Reset All Data in the Health &amp; Fitness settings to remove every log, turn off the import and start over</li>
 <li><strong>Outlook Calendar:</strong> Disconnect it in Settings, which deletes ReadyKin's Microsoft sign-in from your device; you can also remove ReadyKin's access in your Microsoft account (see "Outlook Calendar" above)</li>
 <li><strong>Google Calendar and Google Tasks:</strong> Disconnect them in Settings. Once neither is connected, ReadyKin removes its access from your Google Account; you can also remove it at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a></li>
 <li><strong>Shared trips:</strong> Stop sharing or delete the trip to remove it from our servers, or leave a trip someone else shared</li>
@@ -260,6 +269,7 @@
 <li><strong>Local Data:</strong> Retained until you delete it or uninstall the app</li>
 <li><strong>Assistant Conversations:</strong> Kept on your device until you clear the chat or delete the app (up to the last 100 messages), and not included in backups</li>
 <li><strong>Outlook Calendar:</strong> Events are kept in memory for a few minutes while you use them. Reminders you make from events are kept like your other reminders. The Microsoft sign-in is kept on your device until you disconnect or delete all data.</li>
+<li><strong>Health &amp; Fitness Logs:</strong> Kept on your device, including those added from Apple Health, until you delete them, reset Health &amp; Fitness or delete the app. Logs more than two years old are also removed the next time you log something.</li>
 <li><strong>Google Calendar and Google Tasks:</strong> Kept in memory for a few minutes while you use them. Reminders you make from events and tasks are kept like your other reminders. Task list names and task changes not yet sent to Google are removed when you disconnect Google Tasks or delete all data.</li>
 <li><strong>Analytics Data:</strong> Retained for up to 14 months (Firebase default)</li>
 <li><strong>Crash Reports:</strong> Retained for 90 days</li>
@@ -306,6 +316,7 @@
 <p>We will respond to your inquiry within 30 days.</p>
 <h2>14. Apple App Privacy</h2>
 <p>In accordance with Apple's App Store requirements, here is a summary of our data practices:</p>
+<p>Data that ReadyKin reads from Apple Health isn't listed here because we don't collect it. It's never sent to us, or to our analytics or advertising partners (see "Apple Health" in Section 3).</p>
 <h3>Data Used to Track You</h3>
 <p>The following data may be used to track you across apps and websites owned by other companies: Identifiers (device and advertising IDs), Usage Data (app interactions and the ads you see) and Location (your approximate location). It is used for ads from Google AdMob and for Google signals in Google Analytics (see Section 4). On iPhone and iPad this only happens if you allow tracking when ReadyKin asks.</p>
 <h3>Data Linked to You</h3>
