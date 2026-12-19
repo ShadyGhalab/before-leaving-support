@@ -16,6 +16,7 @@
 <li><strong>Connected Outlook Calendar:</strong> If you connect an Outlook or Microsoft 365 calendar, the data described under "Outlook Calendar" below</li>
 <li><strong>Apple Health:</strong> If you connect it, the workout, water and sleep data described under "Apple Health" below</li>
 <li><strong>Shared Trips:</strong> If you share a trip, the trip details described under "Shared Trips" below</li>
+<li><strong>Shared Pets and Lists:</strong> If you share a pet or shopping list with a group, the details described under "Pets and Shopping Lists Shared with a Group" below</li>
 <li><strong>Photo Searches:</strong> The words used to find a cover photo for a trip or group, as described under "Pexels" below</li>
 <li><strong>AI Connections:</strong> If you connect ReadyKin to ChatGPT, Claude or another AI assistant, the data described under "AI Connections" below</li>
 </ul>
@@ -52,6 +53,14 @@
 <p><strong>iCloud:</strong> On iPhone, iPad and Mac, if you use iCloud, ReadyKin also keeps your reminders, trips and packing lists, routines, pet and plant care, bills and the other records you create in your private iCloud database, so they stay in step across your Apple devices. This includes trips you haven't shared. Apple stores this data, and we can't read it. To stop it, turn off iCloud for ReadyKin in your device's iCloud settings.</p>
 <h3>Shared Trips</h3>
 <p>Trips stay on your device, and in your private iCloud if you use it, unless you share them. When you share a trip, or join one, its details are stored on our servers (Firebase) so that everyone on the trip can see and change them: the trip's name, kind, destination and dates, flight and hotel details, notes and cover photo, its packing list with each item's notes and who packed it, its shopping list, comments on items, and the photos and travel documents added to it. Everyone on the trip sees these details and each member's ReadyKin profile name. When the owner stops sharing the trip or deletes it, it's removed from our servers. A trip you create through an AI assistant is stored on our servers too (see "AI Connections" below), and on Android your own trips are as well, as described under "Cloud Services" below.</p>
+<h3>Pets and Shopping Lists Shared with a Group</h3>
+<p>Your pets and shopping lists stay on your device, and in your private iCloud if you use it, unless you share them with a group. When you share one, or add one that someone else shared, these details are stored on our servers (Firebase) so that it stays the same for everyone using it:</p>
+<ul>
+<li><strong>A pet:</strong> its name, kind and icon, meal times, which care is tracked, feeding instructions, its medicines (name, dosage, how often, and the last and next dose), and the care people log: what was done, when, by whom, and any note added to it. A note on a dose isn't shared.</li>
+<li><strong>A shopping list:</strong> its name, icon, color and store, and its items with their category, amount, notes and whether they're ticked</li>
+</ul>
+<p>Everyone in the group can see these details. Photos, contacts, vet records, home access details such as door codes, and prices are never shared this way.</p>
+<p>Care is removed from our servers after 30 days, the next time someone using the shared pet opens ReadyKin. When the person who shared a pet or list stops sharing it, or a group admin ends it, it's removed from our servers. Everyone keeps the copy on their own device. If you stop using one that someone else shared, it stays for the others. If you delete your account, what you shared is removed from our servers, and your name is removed from care you logged for other people's pets.</p>
 <h3>AI Assistant</h3>
 <p>The AI assistant uses Apple Intelligence. Your requests are processed by Apple's on-device model, so they stay on your device.</p>
 <p>On iOS 27 and later, the assistant can also use Apple's Private Cloud Compute for requests the on-device model can't handle. It only does this if you choose it in the notice the assistant shows before your first message. If you choose to keep processing on your device, or haven't answered yet, nothing is sent to Private Cloud Compute. You can change this choice in the assistant's menu at any time. AI suggestions elsewhere in ReadyKin follow the same choice.</p>
@@ -109,7 +118,7 @@
 <li><strong>Firebase Analytics:</strong> For usage analytics to improve the app (see "Google signals" in Section 4)</li>
 <li><strong>Firebase Crashlytics:</strong> For crash reporting and stability monitoring</li>
 <li><strong>Firebase Cloud Messaging:</strong> For delivering push notifications</li>
-<li><strong>Firebase Firestore:</strong> For Groups and shared trips (optional, only when you use them), and for AI connections (see "AI Connections" above)</li>
+<li><strong>Firebase Firestore:</strong> For Groups, shared trips, and pets and shopping lists shared with a group (optional, only when you use them), and for AI connections (see "AI Connections" above)</li>
 <li><strong>Firebase Storage:</strong> For your profile photo and the photos and documents you add to a group or a shared trip</li>
 <li><strong>Firebase Firestore (Android):</strong> To back up and sync your Spaces, reminders and trips across your Android devices when you're signed in</li>
 </ul>
@@ -159,6 +168,7 @@
 <li><strong>Outlook Calendar:</strong> Disconnect it in Settings, which deletes ReadyKin's Microsoft sign-in from your device; you can also remove ReadyKin's access in your Microsoft account (see "Outlook Calendar" above)</li>
 <li><strong>Google Calendar and Google Tasks:</strong> Disconnect them in Settings. Once neither is connected, ReadyKin removes its access from your Google Account; you can also remove it at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a></li>
 <li><strong>Shared trips:</strong> Stop sharing or delete the trip to remove it from our servers, or leave a trip someone else shared</li>
+<li><strong>Shared pets and lists:</strong> Stop sharing to remove it from our servers, or stop using one someone else shared</li>
 <li><strong>AI connections:</strong> Remove ReadyKin in the AI assistant, and revoke the connection at <a href="https://mcp.beforeleaving.app/connections" target="_blank" rel="noopener">mcp.beforeleaving.app/connections</a></li>
 <li><strong>Delete all app data:</strong> In the app, use Settings → Privacy &amp; Data → Delete All Data to remove all locally stored data. You may also uninstall the app.</li>
 <li>For any other deletion requests, contact us at <a href="mailto:support@beforeleaving.app">support@beforeleaving.app</a></li>
@@ -186,6 +196,7 @@
 <li><strong>Crash Reports:</strong> Retained for 90 days</li>
 <li><strong>Group Data:</strong> Retained until you leave the group or request deletion</li>
 <li><strong>Shared Trips:</strong> Kept on our servers until the owner stops sharing the trip or deletes it</li>
+<li><strong>Shared Pets and Lists:</strong> Kept on our servers until sharing ends. Care logged for a pet is removed after 30 days, as described in Section 3.</li>
 <li><strong>AI Connections:</strong> Connections end after 30 days without use and after a year at most. Changes waiting for approval expire after 20 minutes, and saved changes are kept for 90 days.</li>
 <li><strong>Plant Photo Identification:</strong> Our server doesn't keep the photo. The photo in your plant's profile stays on your device, and in your private iCloud if you use it, until you delete it.</li>
 <li><strong>Photo Searches:</strong> Search results are kept for up to 24 hours, without your account. Search words written to our error log are deleted after 30 days.</li>
