@@ -105,7 +105,7 @@
                 <p id="invitation-copy">Open ReadyKin to review and accept the invitation.</p>
                 <div class="invite-code" id="invite-code" aria-label="Invitation code"></div>
                 <a href="#" id="open-app-button" class="open-app-button">Open ReadyKin</a>
-                <p class="download-copy">
+                <p class="download-copy" id="download-copy">
                     Need the app?
                     <a href="https://apps.apple.com/app/id719622441">Download it from the App Store</a>.
                 </p>
@@ -142,6 +142,18 @@
                 : 'Open ReadyKin to review and accept the group invitation.';
             document.getElementById('invite-code').textContent = code;
             document.getElementById('open-app-button').href = deepLink;
+
+            // The Android app doesn't open beforeleaving:// links, so lead to Google Play and the code.
+            if (/Android/i.test(navigator.userAgent)) {
+                document.getElementById('invitation-copy').textContent = isTravel
+                    ? 'In ReadyKin, open Trips, join a shared trip and enter this code.'
+                    : 'In ReadyKin, open Groups, join a group and enter this code.';
+                var button = document.getElementById('open-app-button');
+                button.href = 'https://play.google.com/store/apps/details?id=app.readykin';
+                button.textContent = 'Get ReadyKin on Google Play';
+                document.getElementById('download-copy').textContent =
+                    'Already have ReadyKin? Open it and enter the code above.';
+            }
         })();
     </script>
 </body>

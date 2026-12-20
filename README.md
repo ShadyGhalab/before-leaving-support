@@ -70,7 +70,7 @@ The browser report included with this delivery identifies the exact local render
 
 ## Existing app integrations
 
-Keep `.well-known/apple-app-site-association`, `app-ads.txt`, `CNAME`, the legacy `beforeleaving://` scheme, `/join/*` and `/travel/join/*`. Renaming the product does not mean renaming its bundle identifier or invitation scheme. Their protected file hashes are tested.
+Keep `.well-known/apple-app-site-association`, `.well-known/assetlinks.json` (Play Console, Deep links, gives its contents), `app-ads.txt`, `CNAME`, the legacy `beforeleaving://` scheme, `/join/*` and `/travel/join/*`. Renaming the product does not mean renaming its bundle identifier or invitation scheme. Their protected file hashes are tested.
 
 The original `scripts/sync-marketing-screenshots.sh` is retained. It imports assets from a sibling iOS repository. Re-review the affected images and regenerate intrinsic image dimensions when importing replacements. No fonts are bundled; the supplied social card is a rendered JPEG using owned screenshots and artwork.
 

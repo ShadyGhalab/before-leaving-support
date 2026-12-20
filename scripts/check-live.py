@@ -92,6 +92,10 @@ def main():
                 record('Apple association content type','application/json' in headers.get('content-type','') or 'application/pkcs7-mime' in headers.get('content-type',''),headers.get('content-type',''))
                 clean_final=urlsplit(final)._replace(query='',fragment='').geturl()
                 record('Apple association no redirect',clean_final==base+'/'+filename)
+            if filename.endswith('assetlinks.json'):
+                record('Android association content type','application/json' in headers.get('content-type',''),headers.get('content-type',''))
+                clean_final=urlsplit(final)._replace(query='',fragment='').geturl()
+                record('Android association no redirect',clean_final==base+'/'+filename)
         if manifest.get('verification_file'):
             path='/'+manifest['verification_file'];status,headers,body,final=fetch(base,path,args.cache_bust)
             record('Verification file exact content',status==200 and body==(ROOT/path.lstrip('/')).read_bytes(),'Does not confirm account verification.')

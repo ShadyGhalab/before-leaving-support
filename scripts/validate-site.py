@@ -157,10 +157,12 @@ def main():
         f=manifest['verification_file'];check((ROOT/f).read_text()=='google-site-verification: '+f,'Google verification file format mismatch')
     check('beforeleaving://travel/join/' in (ROOT/'join.html').read_text(),'Travel URL scheme changed')
     check('beforeleaving://join/' in (ROOT/'join.html').read_text(),'Group URL scheme changed')
+    check('play.google.com/store/apps/details?id=app.readykin' in (ROOT/'join.html').read_text(),'Google Play link missing from invitations')
     if (ROOT/'dist').exists():
         for name in ['site-src','docs','scripts','tests','reports','.git','.github']:
             check(not (ROOT/'dist'/name).exists(),f'Private build material staged: {name}')
         check((ROOT/'dist/.well-known/apple-app-site-association').exists(),'Apple association file missing from dist')
+        check((ROOT/'dist/.well-known/assetlinks.json').exists(),'Android association file missing from dist')
     result={'status':'passed' if not errors else 'failed','checks':checks,'html_pages':len(pages),'indexable_pages':len(expected),'errors':errors,'warnings':warnings,'scope':'Local static checks only; does not assert indexing, rich-result eligibility, ranking, production availability, legal compliance or app feature verification.'}
     report=ROOT/args.report;report.parent.mkdir(parents=True,exist_ok=True);report.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2));sys.exit(bool(errors))

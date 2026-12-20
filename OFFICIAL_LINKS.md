@@ -18,5 +18,6 @@ Canonical origin: https://beforeleaving.app — intentionally unchanged from the
 | XML sitemap | https://beforeleaving.app/sitemap.xml |
 | Crawl policy | https://beforeleaving.app/robots.txt |
 | Apple association | https://beforeleaving.app/.well-known/apple-app-site-association |
+| Android association | https://beforeleaving.app/.well-known/assetlinks.json |
 
 These describe the intended deployment URLs, not proof that the new pages are already live. Existing app association, legal and invitation paths are preserved. Support: support@beforeleaving.app.

@@ -16,7 +16,7 @@ def main():
     public=[v['file'] for v in manifest['pages'].values()]+[
         'readykin.css','readykin.js','discovery.css','discovery.js','style.css',
         'favicon.ico','favicon.png','apple-touch-icon.png','CNAME','.nojekyll',
-        'robots.txt','sitemap.xml','app-ads.txt','.well-known/apple-app-site-association',
+        'robots.txt','sitemap.xml','app-ads.txt','.well-known/apple-app-site-association','.well-known/assetlinks.json',
         manifest['indexnow_key_file']]
     # Retain previously published fingerprinted assets so older cached HTML stays usable.
     versions = set(manifest.get('asset_versions', {}).values())

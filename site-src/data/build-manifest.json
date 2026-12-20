@@ -173,7 +173,7 @@
       "file": "join.html",
       "title": "Invitation",
       "indexable": false,
-      "sha256": "98857272aea4657fb26f9f93ec52116fce305a49c5cf7024fb10f8b9d9569203"
+      "sha256": "337eac006076b85dab20766329e22dfa0d8663d31dc0c69dd0479ebd9b91cad8"
     },
     "/404.html": {
       "file": "404.html",
@@ -202,7 +202,5 @@
     "readykin.js": "readykin.b71f586d5f57f8c7.js",
     "discovery.js": "discovery.d0d5d79da8718a41.js"
   },
-  "changed_urls": [
-    "https://beforeleaving.app/privacy.html"
-  ]
+  "changed_urls": []
 }
